@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baltiva dla właścicieli: wynajem apartamentu w Świnoujściu i Szklarskiej Porębie</title>
+<meta name="description" content="Zajmiemy się wynajmem Twojego apartamentu: oferta, goście, sprzątanie i rozliczenia. Bezpłatna wycena przychodu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-lewo" aria-label="Menu główne">
+    <a href="apartamenty.html">Apartamenty</a>
+    <a href="index.html#miejscowosci">Miejscowości</a>
+    <a href="index.html#park">Basen i sauny</a>
+  </nav>
+  <a class="logo" href="./" aria-label="Baltiva Apartment Management, strona główna"><img src="img/znak.webp" width="120" height="56" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></a>
+  <div class="nav-prawo">
+    <a class="cichy" href="wlasciciele.html" aria-current="page">Dla właścicieli</a>
+    <a class="strzalka" href="#kontakt">Kontakt</a>
+    <a class="btn" href="#wycena">Poproś o wycenę</a>
+    <div class="jezyk"><button class="jezyk-przycisk" type="button" aria-expanded="false" aria-controls="jezyk-lista" aria-label="Język strony: polski">PL</button><ul class="jezyk-lista" id="jezyk-lista" hidden><li><a href="wlasciciele.html" aria-current="page">Polski</a></li><li><a href="de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="en/" lang="en" hreflang="en">English</a></li></ul></div>
+    <button class="menu-przycisk" id="menu-otworz" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu-mobilne" id="menu" aria-hidden="true">
+  <div class="gora"><span class="logo"><img src="img/znak.webp" width="120" height="56" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span><button class="menu-przycisk" id="menu-zamknij" type="button">Zamknij</button></div>
+  <nav aria-label="Menu mobilne">
+    <a href="apartamenty.html">Apartamenty</a>
+    <a href="index.html#miejscowosci">Miejscowości</a>
+    <a href="index.html#park">Basen i sauny</a>
+    <a href="wlasciciele.html">Dla właścicieli</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <span class="jezyki"><a href="wlasciciele.html" aria-current="page">Polski</a><a href="de/" lang="de">Deutsch</a><a href="en/" lang="en">English</a></span>
+</div>
+
+<main class="podstrona">
+<section id="wlasciciele" aria-labelledby="wl-tytul">
+  <div class="wrap">
+    <div class="wlasciciele">
+      <div class="pokaz">
+        <h1 id="wl-tytul">Powierz nam wynajem apartamentu</h1>
+        <p>Przygotujemy ofertę po polsku, niemiecku i angielsku. Obsłużymy rezerwacje z Booking.com i ze strony Baltivy. Zajmiemy się zameldowaniem gości i przygotowaniem apartamentu przed każdym przyjazdem.</p>
+        <ol class="wl-kroki">
+          <li><span><b>Rozmowa i&nbsp;oględziny.</b> Poznajemy apartament i&nbsp;Twoje oczekiwania.</span></li>
+          <li><span><b>Propozycja.</b> Dostajesz szacunek przychodu i&nbsp;warunki współpracy.</span></li>
+          <li><span><b>Wystawiamy apartament</b> i&nbsp;przejmujemy obsługę gości.</span></li>
+        </ol>
+      </div>
+      <aside class="zgloszenie pokaz" id="wycena" aria-labelledby="zg-tytul">
+        <h2 id="zg-tytul">Jaki przychód może przynieść Twój apartament?</h2>
+        <p>Zostaw numer. Po rozmowie i&nbsp;oględzinach bezpłatnie oszacujemy przychód z&nbsp;wynajmu i&nbsp;przedstawimy warunki współpracy.</p>
+        <form class="wycena-form" data-wycena novalidate>
+          <fieldset class="wybor"><legend>Gdzie jest apartament?</legend>
+            <label><input type="radio" name="miejsce" value="Świnoujście"><span>Świnoujście</span></label>
+            <label><input type="radio" name="miejsce" value="Uznam"><span>Uznam (Niemcy)</span></label>
+            <label><input type="radio" name="miejsce" value="Szklarska Poręba"><span>Szklarska Poręba</span></label>
+            <label><input type="radio" name="miejsce" value="Inne"><span>Inne miejsce</span></label>
+          </fieldset>
+          <div class="pole cale"><label for="z-tel">Telefon</label><input id="z-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="z-blad"></div>
+          <p class="blad-formularza" id="z-blad" role="alert"></p>
+          <div class="pole cale"><label for="z-imie">Imię (opcjonalnie)</label><input id="z-imie" name="imie" autocomplete="given-name"></div>
+          <button class="btn btn-pelny" type="submit">Poproś o bezpłatną wycenę</button>
+        </form>
+        <div class="zg-dziekujemy" hidden tabindex="-1">
+          <p class="zg-tytul">Dziękujemy, mamy Twój numer</p>
+          <p>Oddzwonimy i&nbsp;umówimy rozmowę o&nbsp;apartamencie.</p>
+        </div>
+        <p class="drobne">Numer wykorzystamy tylko do kontaktu w&nbsp;sprawie wyceny. Szczegóły w&nbsp;<a href="polityka-prywatnosci/">polityce prywatności</a>.</p>
+        <p class="drobne">Wolisz od razu porozmawiać? <a href="#kontakt">Napisz na WhatsAppie</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="stopka" id="kontakt">
+<div class="stopka-scena ma-tlo">
+  <img class="tlo-ilu" src="img/tlo-stopka.webp" width="2000" height="1125" loading="lazy" alt="">
+  <div class="wrap">
+    <div class="stopka-zaproszenie">
+      <p>Porozmawiajmy o&nbsp;współpracy.</p>
+      <div class="akcje"><a class="btn btn-pelny" href="#wycena">Poproś o wycenę</a><a class="strzalka" href="#kontakt">Napisz na WhatsAppie</a></div>
+    </div>
+    <div class="stopka-gora">
+      <div class="stopka-marka"><span class="logo"><img src="img/znak.webp" width="120" height="56" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span><p class="haslo">Your property. Our passion.</p></div>
+      <div><h3>Apartamenty</h3><ul><li><a href="apartamenty.html?miasto=swinoujscie">Świnoujście</a></li><li><a href="apartamenty.html?miasto=szklarska">Szklarska Poręba</a></li><li><a href="apartamenty.html">Wszystkie apartamenty</a></li></ul></div>
+      <div><h3>Adresy</h3><address><b>Świnoujście</b>Apart Park, ul. Uzdrowiskowa 48<br>72-600 Świnoujście</address><address><b>Szklarska Poręba</b>Osiedle Podgórze, ul. Dworcowa 1C<br>i ul. Wojska Polskiego 2<br>58-580 Szklarska Poręba</address></div>
+      <div><h3>Kontakt</h3><ul><li><a href="#kontakt">WhatsApp</a></li><li><a href="tel:+48000000000">Telefon</a></li><li><a href="#kontakt">E-mail</a></li></ul><h3 class="stopka-drugi">Dla właścicieli</h3><ul><li><a href="wlasciciele.html">Zarządzanie apartamentem</a></li><li><a href="wlasciciele.html#wycena">Bezpłatna wycena przychodu</a></li></ul></div>
+    </div>
+  </div>
+</div>
+<div class="stopka-dol"><div class="wrap"><span>© 2026 Baltiva Apartment Management</span><nav aria-label="Informacje"><a href="wlasciciele.html">Dla właścicieli</a><a href="regulamin/">Regulamin</a><a href="polityka-prywatnosci/">Polityka prywatności</a></nav><span class="jezyki"><a href="wlasciciele.html" aria-current="page">Polski</a><a href="de/" lang="de">Deutsch</a><a href="en/" lang="en">English</a></span></div></div>
+</footer>
+
+
+<a class="tel-btn" href="tel:+48000000000" aria-label="Zadzwoń do Baltiva"><img src="img/telefon.webp" width="160" height="160" alt=""></a>
+<script src="skrypt.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+/* Baltiva: menu mobilne, pasek rezerwacji (daty, okno silnika GuestSage), wycena dla właścicieli, wybór apartamentów na głównej i filtr na podstronie apartamentów, dzień nad morzem i w górach, pojawianie sekcji, pasek na telefonie, galeria. */
+document.documentElement.classList.add('js');
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  /* przełącznik języka w nagłówku */
+  var jezyk = $('.jezyk-przycisk'), jezykLista = $('#jezyk-lista');
+  if (jezyk && jezykLista) {
+    var ustawJezyk = function (otwarte) { jezykLista.hidden = !otwarte; jezyk.setAttribute('aria-expanded', String(otwarte)); };
+    jezyk.addEventListener('click', function () { ustawJezyk(jezykLista.hidden); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.jezyk')) ustawJezyk(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !jezykLista.hidden) { ustawJezyk(false); jezyk.focus(); } });
+  }
+
+  /* menu mobilne */
+  var menu = $('#menu'), menuBtn = $('#menu-otworz');
+  if (menu && menuBtn) {
+    var ustawMenu = function (otwarte) {
+      menu.classList.toggle('otwarte', otwarte);
+      menu.setAttribute('aria-hidden', String(!otwarte));
+      menuBtn.setAttribute('aria-expanded', String(otwarte));
+      document.body.style.overflow = otwarte ? 'hidden' : '';
+      (otwarte ? $('#menu-zamknij') : menuBtn).focus();
+    };
+    menuBtn.addEventListener('click', function () { ustawMenu(true); });
+    $('#menu-zamknij').addEventListener('click', function () { ustawMenu(false); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) ustawMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('otwarte')) ustawMenu(false); });
+  }
+
+  /* daty: przyjazd od dziś, wyjazd co najmniej dzień po przyjeździe */
+  var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  /* kalendarz pobytu: przyjazd i wyjazd w jednym polu, daty po polsku */
+  var MIESIACE = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+  var MIESIACE_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  var DNI = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+  var dataPl = function (s) { var p = s.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
+  var noce = function (n) { return n + (n === 1 ? ' noc' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? ' noce' : ' nocy'); };
+
+  $$('form[data-rezerwacja]').forEach(function (form) {
+    var pole = $('[data-termin]', form), od = $('[name=przyjazd]', form), doo = $('[name=wyjazd]', form);
+    var okno = $('.kalendarz', form), stan = $('.kalendarz-stan', okno), blad = $('.blad-dat', form);
+    var dzis = iso(new Date()), widok = new Date();
+    widok.setDate(1);
+
+    function opisz() {
+      if (od.value && doo.value) pole.value = dataPl(od.value) + ' do ' + dataPl(doo.value) + ', ' + noce(Math.round((new Date(doo.value) - new Date(od.value)) / 864e5));
+      else pole.value = od.value ? 'od ' + dataPl(od.value) : '';
+      stan.textContent = od.value && !doo.value ? 'Wybierz dzień wyjazdu.' : od.value ? '' : 'Wybierz dzień przyjazdu.';
+    }
+
+    function rysuj() {
+      var ile = window.matchMedia('(max-width: 760px)').matches ? 1 : 2, html = '';
+      for (var m = 0; m < ile; m++) {
+        var pierwszy = new Date(widok.getFullYear(), widok.getMonth() + m, 1), rok = pierwszy.getFullYear(), mies = pierwszy.getMonth();
+        html += '<div class="miesiac"><p>' + MIESIACE[mies] + ' ' + rok + '</p><div class="dni">';
+        DNI.forEach(function (d) { html += '<span class="dzien-tyg">' + d + '</span>'; });
+        for (var i = (pierwszy.getDay() + 6) % 7; i > 0; i--) html += '<span></span>';
+        for (var d = 1, ostatni = new Date(rok, mies + 1, 0).getDate(); d <= ostatni; d++) {
+          var data = iso(new Date(rok, mies, d)), klasa = data === od.value ? 'start' : data === doo.value ? 'koniec' : (od.value && doo.value && data > od.value && data < doo.value) ? 'w-zakresie' : '';
+          html += '<button type="button" data-dzien="' + data + '" class="' + klasa + '" aria-label="' + d + ' ' + MIESIACE_D[mies] + ' ' + rok + '" aria-pressed="' + (klasa !== '') + '"' + (data < dzis ? ' disabled' : '') + '>' + d + '</button>';
+        }
+        html += '</div></div>';
+      }
+      $('.kalendarz-miesiace', okno).innerHTML = html;
+      $('.poprzedni', okno).disabled = iso(widok).slice(0, 7) <= dzis.slice(0, 7);
+    }
+
+    function otworz() {
+      if (od.value) { widok = new Date(od.value); widok.setDate(1); }
+      okno.hidden = false; opisz(); rysuj();
+    }
+    function zamknij() { okno.hidden = true; }
+
+    /* daty i goście zapamiętane na czas wizyty: wybór z głównej czeka w formularzu apartamentu */
+    var goscie = $('[name=goscie]', form), PAMIEC = 'baltiva-pobyt';
+    function zapamietaj() { try { sessionStorage.setItem(PAMIEC, JSON.stringify({ od: od.value, doo: doo.value, goscie: goscie.value })); } catch (e) {} }
+    try {
+      var z = JSON.parse(sessionStorage.getItem(PAMIEC) || 'null');
+      if (z && z.od >= dzis && z.doo > z.od) { od.value = z.od; doo.value = z.doo; opisz(); }
+      if (z && [].some.call(goscie.options, function (o) { return o.value === z.goscie; })) goscie.value = z.goscie;
+    } catch (e) {}
+    goscie.addEventListener('change', zapamietaj);
+
+    pole.addEventListener('click', function () { if (okno.hidden) otworz(); else zamknij(); });
+    pole.addEventListener('keydown', function (e) { if (e.key === 'Escape') zamknij(); else if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); otworz(); var b = $('.dni button:not([disabled])', okno); if (b) b.focus(); } });
+    okno.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var dzien = e.target.closest('[data-dzien]');
+      if (e.target.closest('.poprzedni')) { widok.setMonth(widok.getMonth() - 1); rysuj(); return; }
+      if (e.target.closest('.nastepny')) { widok.setMonth(widok.getMonth() + 1); rysuj(); return; }
+      if (!dzien) return;
+      var data = dzien.dataset.dzien;
+      if (!od.value || doo.value || data <= od.value) { od.value = data; doo.value = ''; }
+      else doo.value = data;
+      blad.textContent = '';
+      opisz(); rysuj();
+      var wybrany = $('[data-dzien="' + data + '"]', okno);
+      if (wybrany) wybrany.focus();
+      if (doo.value) { zapamietaj(); setTimeout(function () { zamknij(); pole.focus(); }, 250); }
+    });
+    okno.addEventListener('keydown', function (e) { if (e.key === 'Escape') { zamknij(); pole.focus(); } });
+    document.addEventListener('click', function (e) { if (!okno.hidden && !e.target.closest('.termin')) zamknij(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!od.value || !doo.value) { blad.textContent = 'Wybierz daty przyjazdu i wyjazdu.'; otworz(); return; }
+      var miasto = $('[name=miejsce]', form);
+      var opis = [form.dataset.nazwa || (miasto ? miasto.options[miasto.selectedIndex].text.split(/[,:]/)[0] : ''), pole.value, goscie.options[goscie.selectedIndex].text].filter(Boolean).join(' · ');
+      pokazRezerwacje(adresRezerwacji(form, miasto ? miasto.value : form.dataset.miejsce, od.value, doo.value), opis);
+    });
+  });
+
+  /* silnik rezerwacji GuestSage (KWHotel): kategoria = lokalizacja, data-pokoj = typ pokoju apartamentu, data-miejsce = lokalizacja na karcie bez wyboru miasta */
+  var SILNIK = 'https://be.guestsage.com/', OBIEKT = '74937a21-12a9-460d-8c7d-3679c99b2313';
+  var KATEGORIE = { swinoujscie: '441', szklarska: '439' };
+  function adresRezerwacji(form, miasto, przyjazd, wyjazd) {
+    var jezyk = ['pl', 'de', 'en'].indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : 'pl';
+    var goscie = parseInt($('[name=goscie]', form).value, 10) || 2;
+    var p = new URLSearchParams({ arrivalDate: przyjazd, departureDate: wyjazd, personsCount: String(goscie), view: 'offers', currency: 'PLN' });
+    if (KATEGORIE[miasto]) p.set('filterCategoryId', KATEGORIE[miasto]);
+    if (form.dataset.pokoj) p.set('featuredRoomTypeId', form.dataset.pokoj);
+    return SILNIK + jezyk + '/' + OBIEKT + '?' + p.toString();
+  }
+
+  /* rezerwacja w oknie na stronie: silnik GuestSage w ramce, gość nie wychodzi z Baltivy */
+  var oknoRez = null;
+  function pokazRezerwacje(adres, opis) {
+    if (!oknoRez) {
+      oknoRez = document.createElement('dialog');
+      oknoRez.className = 'okno-rezerwacji';
+      oknoRez.setAttribute('aria-labelledby', 'rez-tytul');
+      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="img/znak.webp" width="120" height="56" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
+        '<div class="rez-opis"><p id="rez-tytul">Rezerwacja</p><p class="rez-termin"></p></div>' +
+        '<button type="button" class="rez-zamknij">Zamknij</button></div>' +
+        '<iframe title="Rezerwacja apartamentu Baltiva" allow="payment"></iframe>';
+      document.body.appendChild(oknoRez);
+      $('.rez-zamknij', oknoRez).addEventListener('click', function () { oknoRez.close(); });
+      oknoRez.addEventListener('close', function () { document.body.style.overflow = ''; });
+    }
+    $('.rez-termin', oknoRez).textContent = opis;
+    $('iframe', oknoRez).src = adres;
+    document.body.style.overflow = 'hidden';
+    oknoRez.showModal();
+  }
+
+  /* wycena dla właścicieli: wymagany tylko telefon; na stronie docelowej wysyłka do WordPressa (admin-ajax) */
+  $$('form[data-wycena]').forEach(function (form) {
+    var tel = $('[name=telefon]', form), blad = $('.blad-formularza', form);
+    tel.addEventListener('input', function () { blad.textContent = ''; tel.removeAttribute('aria-invalid'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (tel.value.replace(/\D/g, '').length < 9) {
+        blad.textContent = tel.value ? 'Numer ma za mało cyfr. Wpisz cały numer telefonu.' : 'Wpisz numer telefonu, żebyśmy mogli oddzwonić.';
+        tel.setAttribute('aria-invalid', 'true');
+        tel.focus();
+        return;
+      }
+      var dzieki = form.nextElementSibling;
+      form.hidden = true;
+      dzieki.hidden = false;
+      dzieki.focus();
+    });
+  });
+
+  /* katalog: zakładki miejscowości, karty wjeżdżają po kolei */
+  function odslon(karty) {
+    karty.forEach(function (el, i) {
+      el.classList.remove('widoczne');
+      el.style.transitionDelay = Math.min(i, 6) * 0.08 + 's';
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { karty.forEach(function (el) { el.classList.add('widoczne'); }); }); });
+  }
+  function wybierzMiasto(nazwa) {
+    $$('#apartamenty .miasta [data-miasto]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.miasto === nazwa)); });
+    $$('.miasto[data-miasto]').forEach(function (m) {
+      var bylo = m.hidden;
+      m.hidden = m.dataset.miasto !== nazwa;
+      if (!m.hidden && bylo) odslon($$('.karta', m));
+    });
+  }
+  $$('#apartamenty .miasta [data-miasto]').forEach(function (b) { b.addEventListener('click', function () { wybierzMiasto(b.dataset.miasto); }); });
+
+  /* podstrona apartamentów: filtr miejscowości (z adresu ?miasto=szklarska), ta sama miejscowość w wyszukiwarce, adres bez przeładowania */
+  var filtry = $$('[data-filtr]');
+  if (filtry.length) {
+    var filtruj = function (nazwa, zapisz) {
+      if (!filtry.some(function (b) { return b.dataset.filtr === nazwa; })) nazwa = 'wszystkie';
+      filtry.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filtr === nazwa)); });
+      $$('[data-grupa]').forEach(function (g) {
+        var bylo = g.hidden;
+        g.hidden = nazwa !== 'wszystkie' && g.dataset.grupa !== nazwa;
+        if (!g.hidden && bylo) odslon($$('.karta', g));
+      });
+      var dokad = $('form[data-rezerwacja] [name=miejsce]');
+      if (dokad && nazwa !== 'wszystkie') dokad.value = nazwa;
+      if (zapisz) history.replaceState(null, '', nazwa === 'wszystkie' ? location.pathname : '?miasto=' + nazwa);
+    };
+    filtry.forEach(function (b) { b.addEventListener('click', function () { filtruj(b.dataset.filtr, true); }); });
+    filtruj(new URLSearchParams(location.search).get('miasto') || 'wszystkie', false);
+  }
+
+  /* „Sprawdź dostępność” na karcie: apartament trafia do wyszukiwarki; z datami od razu okno rezerwacji, bez dat kalendarz */
+  var szukaj = $('form[data-rezerwacja]');
+  if (szukaj && $('[name=miejsce]', szukaj)) {
+    var wybor = $('[name=miejsce]', szukaj);
+    wybor.addEventListener('change', function () { delete szukaj.dataset.pokoj; delete szukaj.dataset.nazwa; });
+    $$('[data-rezerwuj]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        wybor.value = b.dataset.rezerwuj;
+        szukaj.dataset.nazwa = b.dataset.nazwa;
+        if (b.dataset.pokoj) szukaj.dataset.pokoj = b.dataset.pokoj; else delete szukaj.dataset.pokoj;
+        if ($('[name=wyjazd]', szukaj).value) { szukaj.requestSubmit(); return; }
+        szukaj.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+        setTimeout(function () { $('[data-termin]', szukaj).click(); }, 450);
+      });
+    });
+  }
+
+  /* dzień nad morzem i w górach */
+  $$('[data-dzien-miejsce]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.dataset.dzienMiejsce;
+      $$('[data-dzien-miejsce]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $$('[data-dzien-foto]').forEach(function (f) { f.hidden = f.dataset.dzienFoto !== m; });
+      $$('[data-dzien-plan]').forEach(function (pl) {
+        pl.hidden = pl.dataset.dzienPlan !== m;
+        if (!pl.hidden) odslon($$('li', pl));
+      });
+    });
+  });
+
+  /* pojawianie przy przewijaniu */
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (wpisy) {
+      var kolejny = 0;
+      wpisy.forEach(function (w) {
+        if (!w.isIntersecting) return;
+        w.target.style.transitionDelay = (kolejny++ * 0.12) + 's';
+        w.target.classList.add('widoczne');
+        obs.unobserve(w.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.pokaz').forEach(function (el) { obs.observe(el); });
+  } else {
+    $$('.pokaz').forEach(function (el) { el.classList.add('widoczne'); });
+  }
+
+  /* przycisk telefonu na komputerze pojawia się po przewinięciu pierwszego ekranu */
+  var tel = $('.tel-btn');
+  if (tel) {
+    var pokazTel = function () { tel.classList.toggle('widoczny', window.scrollY > window.innerHeight * 0.6); };
+    window.addEventListener('scroll', pokazTel, { passive: true });
+    pokazTel();
+  }
+
+  /* pasek rezerwacji na telefonie: widoczny, gdy formularz zniknie z ekranu */
+  var pasek = $('.pasek-mobilny'), formularz = $('[data-rezerwacja]');
+  if (pasek && formularz && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (w) {
+      pasek.classList.toggle('widoczny', !w[0].isIntersecting && w[0].boundingClientRect.top < 0);
+    }).observe(formularz);
+  }
+
+  /* galeria pełnoekranowa karty apartamentu */
+  var lb = $('#lightbox');
+  if (lb) {
+    var zdjecia = JSON.parse(lb.dataset.zdjecia), nr = 0, obraz = $('img', lb), licznik = $('.licznik', lb), ostatni = null;
+    var pokaz = function (n) { nr = (n + zdjecia.length) % zdjecia.length; obraz.src = zdjecia[nr][0]; obraz.alt = zdjecia[nr][1]; licznik.textContent = (nr + 1) + ' / ' + zdjecia.length; };
+    var otworz = function (n) { ostatni = document.activeElement; pokaz(n); lb.classList.add('otwarte'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('.zamknij', lb).focus(); };
+    var zamknij = function () { lb.classList.remove('otwarte'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (ostatni) ostatni.focus(); };
+    $$('[data-zdjecie]').forEach(function (b) { b.addEventListener('click', function () { otworz(+b.dataset.zdjecie); }); });
+    $('.poprzednie', lb).addEventListener('click', function () { pokaz(nr - 1); });
+    $('.nastepne', lb).addEventListener('click', function () { pokaz(nr + 1); });
+    $('.zamknij', lb).addEventListener('click', zamknij);
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('otwarte')) return;
+      if (e.key === 'Escape') zamknij();
+      if (e.key === 'ArrowLeft') pokaz(nr - 1);
+      if (e.key === 'ArrowRight') pokaz(nr + 1);
+    });
+  }
+
+  /* film hero stoi, gdy system prosi o ograniczenie ruchu */
+  var film = $('.kadr .film');
+  if (film && matchMedia('(prefers-reduced-motion: reduce)').matches) { film.removeAttribute('autoplay'); film.pause(); }
+
+  /* hero: przy przewijaniu krajobraz zostaje w tyle, ptaki odlatują w górę */
+  var kadr = $('.kadr');
+  if (kadr && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var czeka = false;
+    window.addEventListener('scroll', function () {
+      if (czeka) return;
+      czeka = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, kadr.offsetHeight);
+        kadr.style.setProperty('--s', y);
+        czeka = false;
+      });
+    }, {passive: true});
+  }
+
+  /* pogoda na żywo: temperatura w obu miejscach i zachód słońca nad Bałtykiem (Open-Meteo, bez klucza) */
+  var pogoda = $('[data-pogoda]');
+  if (pogoda && window.fetch) {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=53.92,50.83&longitude=14.27,15.52&current=temperature_2m&daily=sunset&timezone=Europe%2FWarsaw&forecast_days=1';
+    fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
+      var t = function (i) { return Math.round(d[i].current.temperature_2m).toString().replace('-', '\u2212') + '\u00b0'; };
+      pogoda.innerHTML = 'Świnoujście <b>' + t(0) + '</b> · Szklarska Poręba <b>' + t(1) + '</b><span class="zachod"> · zachód słońca nad morzem <b>' + d[0].daily.sunset[0].slice(11, 16) + '</b></span>';
+      pogoda.hidden = false;
+    }).catch(function () {});
+  }
+})();
