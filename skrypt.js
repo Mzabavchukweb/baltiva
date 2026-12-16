@@ -201,16 +201,26 @@ document.documentElement.classList.add('js');
     filtruj(new URLSearchParams(location.search).get('miasto') || 'wszystkie', false);
   }
 
-  /* „Sprawdź dostępność” na karcie: apartament trafia do wyszukiwarki; z datami od razu okno rezerwacji, bez dat kalendarz */
+  /* „Sprawdź dostępność” na karcie: apartament trafia do wyszukiwarki; z datami od razu okno rezerwacji, bez dat kalendarz.
+     Na stronie apartamentu (formularz bez wyboru miasta) formularz na chwilę przejmuje kartę z „Inne apartamenty”, po wysłaniu wraca do swojego. */
   var szukaj = $('form[data-rezerwacja]');
-  if (szukaj && $('[name=miejsce]', szukaj)) {
-    var wybor = $('[name=miejsce]', szukaj);
-    wybor.addEventListener('change', function () { delete szukaj.dataset.pokoj; delete szukaj.dataset.nazwa; });
+  if (szukaj && $$('[data-rezerwuj]').length) {
+    var wybor = $('[name=miejsce]', szukaj), podpis = $('[data-panel-nazwa]');
+    var wlasny = { pokoj: szukaj.dataset.pokoj, nazwa: szukaj.dataset.nazwa, miejsce: szukaj.dataset.miejsce, podpis: podpis && podpis.textContent };
+    var ustaw = function (pokoj, nazwa, miejsce) {
+      if (pokoj) szukaj.dataset.pokoj = pokoj; else delete szukaj.dataset.pokoj;
+      if (nazwa) szukaj.dataset.nazwa = nazwa; else delete szukaj.dataset.nazwa;
+      if (wybor) wybor.value = miejsce; else szukaj.dataset.miejsce = miejsce;
+    };
+    if (wybor) wybor.addEventListener('change', function () { delete szukaj.dataset.pokoj; delete szukaj.dataset.nazwa; });
+    else szukaj.addEventListener('submit', function () {
+      ustaw(wlasny.pokoj, wlasny.nazwa, wlasny.miejsce);
+      if (podpis) podpis.textContent = wlasny.podpis;
+    });
     $$('[data-rezerwuj]').forEach(function (b) {
       b.addEventListener('click', function () {
-        wybor.value = b.dataset.rezerwuj;
-        szukaj.dataset.nazwa = b.dataset.nazwa;
-        if (b.dataset.pokoj) szukaj.dataset.pokoj = b.dataset.pokoj; else delete szukaj.dataset.pokoj;
+        ustaw(b.dataset.pokoj, b.dataset.nazwa, b.dataset.rezerwuj);
+        if (podpis) podpis.textContent = [b.dataset.nazwa].concat(wlasny.podpis.split(' · ').slice(1)).join(' · ');
         if ($('[name=wyjazd]', szukaj).value) { szukaj.requestSubmit(); return; }
         szukaj.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
         setTimeout(function () { $('[data-termin]', szukaj).click(); }, 450);
