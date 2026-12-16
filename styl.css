@@ -790,10 +790,10 @@ a.pinezka{cursor:pointer}
   .woda::before,.woda::after,.tel-btn::after{animation:none}
 }
 
-/* parametry karty: metraż, osoby, sypialnie, zwierzęta (ikony z jednego zestawu, img/ikona-*.webp) */
+/* parametry karty: metraż, osoby, sypialnie, zwierzęta (plakietki z ChatGPT w stylu ikony telefonu, img/ikona-*.webp) */
 .parametry{display:flex;flex-wrap:wrap;gap:10px 20px;margin:6px 0 0;padding:0 0 14px;list-style:none;border-bottom:1px solid var(--linia)}
-.parametry li{display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.2;color:var(--tusz);white-space:nowrap}
-.parametry img{flex:none;width:26px;height:26px}
+.parametry li{display:flex;align-items:center;gap:9px;font-size:15.5px;line-height:1.2;color:var(--tusz);white-space:nowrap}
+.parametry img{flex:none;width:32px;height:32px}
 .karta.glowna .parametry{gap:12px 26px;font-size:16px}
 .js .karta.pokaz .parametry li{opacity:0;translate:0 8px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
 .js .karta.pokaz.widoczne .parametry li{opacity:1;translate:0 0}
@@ -805,5 +805,5 @@ a.pinezka{cursor:pointer}
   .parametry img{transition:translate .4s cubic-bezier(.2,.7,.2,1)}
   .karta:hover .parametry img{translate:0 -2px}
 }
-@media (max-width:640px){.parametry{gap:8px 16px}.parametry li{font-size:15px}.parametry img{width:24px;height:24px}}
+@media (max-width:640px){.parametry{gap:8px 16px}.parametry li{font-size:15px}.parametry img{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.js .karta.pokaz .parametry li{opacity:1;translate:none;transition:none}}
