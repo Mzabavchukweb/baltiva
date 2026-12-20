@@ -1,0 +1,42 @@
+# Baltiva Apartment Management
+
+> Apartamenty wakacyjne w Świnoujściu i Szklarskiej Porębie: Apart Park 300 m od plaży z basenem i saunami oraz apartamenty w Karkonoszach. Rezerwacja online.
+
+Baltiva wynajmuje apartamenty wakacyjne w Świnoujściu (Apart Park, ul. Uzdrowiskowa) i w Szklarskiej Porębie oraz zarządza wynajmem apartamentów właścicieli. Rezerwacja online na stronie (silnik GuestSage).
+
+## Kontakt
+
+- Siedziba: ul. Kasztanowa 22, 62-081 Przeźmierowo
+
+## Strony (polski)
+
+- [Apartamenty Świnoujście i Szklarska Poręba](https://mzabavchukweb.github.io/baltiva/): Apartamenty wakacyjne w Świnoujściu i Szklarskiej Porębie: Apart Park 300 m od plaży z basenem i saunami oraz apartamenty w Karkonoszach. Rezerwacja online.
+- [Apartamenty nad morzem i w górach: wszystkie oferty](https://mzabavchukweb.github.io/baltiva/apartamenty.html): 38 apartamentów wakacyjnych: Apart Park w Świnoujściu z basenem i saunami oraz Szklarska Poręba w Karkonoszach. Sprawdź wolne terminy i zarezerwuj online.
+- [Apartamenty Świnoujście przy plaży, z basenem](https://mzabavchukweb.github.io/baltiva/apartamenty-swinoujscie.html): Apartamenty w Świnoujściu w Apart Parku przy ul. Uzdrowiskowej: 300 m do plaży, kryty basen i sauny w kompleksie. Sprawdź wolne terminy i zarezerwuj online.
+- [Apartamenty Szklarska Poręba: centrum i Podgórze](https://mzabavchukweb.github.io/baltiva/apartamenty-szklarska-poreba.html): Apartamenty w Szklarskiej Porębie: w centrum przy Kolejce Izerskiej i na osiedlu Podgórze nad miastem, parking bezpłatny. Sprawdź wolne terminy online.
+- [Rubus 316, apartament w Apart Parku Świnoujście](https://mzabavchukweb.github.io/baltiva/apartament.html): Studio 27 m² z balkonem w Apart Parku w Świnoujściu, 300 m od plaży. Basen i sauny w kompleksie. Rezerwacja bezpośrednio.
+- [Zarządzanie apartamentami Świnoujście i Szklarska Poręba](https://mzabavchukweb.github.io/baltiva/wlasciciele.html): Zajmiemy się wynajmem Twojego apartamentu: oferta, goście, sprzątanie i rozliczenia. Bezpłatna wycena przychodu.
+
+## Seiten (Deutsch)
+
+- [Ferienwohnung Swinemünde und Riesengebirge](https://mzabavchukweb.github.io/baltiva/de/): Ferienwohnungen in Swinemünde (Świnoujście) und Szklarska Poręba: Apart Park 300 m vom Strand mit Pool und Saunen, Apartments im Riesengebirge. Online buchen.
+- [Alle Ferienwohnungen am Meer und in den Bergen](https://mzabavchukweb.github.io/baltiva/de/apartamenty.html): 38 Ferienwohnungen: Apart Park in Swinemünde mit Pool und Saunen, Szklarska Poręba (Schreiberhau) im Riesengebirge. Online buchen.
+- [Ferienwohnung Swinemünde am Strand, mit Pool](https://mzabavchukweb.github.io/baltiva/de/apartamenty-swinoujscie.html): Ferienwohnung in Swinemünde im Apart Park: 300 m zum Strand, Hallenbad und Saunen in der Anlage. Freie Termine prüfen und direkt online buchen.
+- [Ferienwohnung Szklarska Poręba (Schreiberhau)](https://mzabavchukweb.github.io/baltiva/de/apartamenty-szklarska-poreba.html): Ferienwohnungen in Szklarska Poręba (Schreiberhau) im Riesengebirge: im Zentrum an der Isergebirgsbahn und in Podgórze, kostenloser Parkplatz. Jetzt online buchen.
+- [Rubus 316, Ferienwohnung im Apart Park Swinemünde](https://mzabavchukweb.github.io/baltiva/de/apartament.html): Studio mit 27 m² und Balkon im Apart Park in Świnoujście (Swinemünde), 300 m vom Strand. Pool und Saunen in der Anlage. Direkt buchen.
+- [Apartmentverwaltung in Swinemünde und im Riesengebirge](https://mzabavchukweb.github.io/baltiva/de/wlasciciele.html): Wir kümmern uns um die Vermietung Ihres Apartments: Inserat, Gäste, Reinigung und Abrechnung. Kostenlose Ertragsschätzung.
+
+## Pages (English)
+
+- [Apartments in Świnoujście and Szklarska Poręba](https://mzabavchukweb.github.io/baltiva/en/): Holiday apartments in Świnoujście and Szklarska Poręba: Apart Park 300 m from the beach with a pool and saunas, and apartments in the mountains. Book online.
+- [Holiday apartments by the sea and in the mountains](https://mzabavchukweb.github.io/baltiva/en/apartamenty.html): 38 holiday apartments: Apart Park in Świnoujście with a pool and saunas, and Szklarska Poręba in the Giant Mountains. Check availability and book online.
+- [Świnoujście apartments near the beach, with pool](https://mzabavchukweb.github.io/baltiva/en/apartamenty-swinoujscie.html): Apartments in Świnoujście at Apart Park on ul. Uzdrowiskowa: 300 m to the beach, indoor pool and saunas in the complex. Check availability and book online.
+- [Szklarska Poręba apartments: centre and Podgórze](https://mzabavchukweb.github.io/baltiva/en/apartamenty-szklarska-poreba.html): Apartments in Szklarska Poręba in the Giant Mountains: in the centre near the Izera Railway and in Podgórze, free parking. Check availability online.
+- [Rubus 316, apartment at Apart Park Świnoujście](https://mzabavchukweb.github.io/baltiva/en/apartament.html): A 27 m² studio with a balcony at Apart Park in Świnoujście, 300 m from the beach. Pool and saunas in the complex. Book direct.
+- [Apartment management in Świnoujście and Szklarska Poręba](https://mzabavchukweb.github.io/baltiva/en/wlasciciele.html): We will manage the letting of your apartment: listing, guests, cleaning and accounting. Free revenue estimate.
+
+## Optional
+
+- [Polityka prywatności](https://mzabavchukweb.github.io/baltiva/polityka-prywatnosci.html)
+- [Regulamin](https://mzabavchukweb.github.io/baltiva/regulamin.html)
+- [Dane firmy](https://mzabavchukweb.github.io/baltiva/dane-firmy.html)

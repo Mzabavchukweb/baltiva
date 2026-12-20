@@ -631,7 +631,7 @@ a.pinezka{cursor:pointer}
 .dzien-plan:not([hidden]){display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);column-gap:clamp(40px,6vw,100px)}
 .dzien-plan{list-style:none;border-top:1px solid var(--linia)}
 .dzien-plan[hidden]{display:none}
-.dzien-plan li{display:grid;grid-template-columns:clamp(96px,10vw,140px) 1fr;gap:20px;align-items:baseline;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--linia)}
+.dzien-plan li{display:grid;grid-template-columns:minmax(clamp(96px,10vw,140px),max-content) 1fr;gap:20px;align-items:baseline;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--linia)}
 .dzien-plan .odl{font:400 clamp(30px,3vw,44px)/1 var(--serif);color:var(--tusz)}
 .dzien-plan p{font-size:17px;color:var(--tekst);max-width:46ch}
 .dzien-plan b{font-weight:500;color:var(--tusz)}
