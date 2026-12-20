@@ -185,12 +185,21 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 .inne .miasto{margin-top:0}
 
 /* galeria pełnoekranowa */
-.lightbox{position:fixed;inset:0;z-index:40;background:rgba(24,23,21,.96);display:grid;grid-template-columns:72px 1fr 72px;align-items:center;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+.lightbox{--tlo:1;position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility .3s}
+.lightbox::before{content:"";position:absolute;inset:0;z-index:-1;background:#181715;opacity:var(--tlo);transition:opacity .25s ease}
 .lightbox.otwarte{visibility:visible;opacity:1}
-.lightbox img{max-height:86svh;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.lb-gora{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:max(6px,env(safe-area-inset-top)) var(--rama) 0}
+.lightbox .licznik{color:var(--jasny);font-size:15.5px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .lightbox button{min-width:56px;min-height:56px;border:0;background:none;color:var(--jasny);font-size:30px;cursor:pointer}
-.lightbox .zamknij{position:absolute;top:14px;right:14px;font-size:16.5px;text-decoration:underline;text-underline-offset:5px}
-.lightbox .licznik{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--jasny);font-size:15.5px}
+.lightbox .zamknij{font-size:16.5px;text-decoration:underline;text-underline-offset:5px}
+.lb-tor{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom;transform:scale(.97);transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.lb-tor::-webkit-scrollbar{display:none}
+.lightbox.otwarte .lb-tor{transform:none}
+.lb-tor figure{flex:0 0 100%;display:grid;place-items:center;min-width:0;padding:0 88px max(48px,calc(env(safe-area-inset-bottom) + 24px));scroll-snap-align:center;scroll-snap-stop:always}
+.lb-tor img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 136px);object-fit:contain;user-select:none;-webkit-user-select:none}
+.lightbox .poprzednie,.lightbox .nastepne{position:absolute;top:50%;translate:0 -50%;width:72px;height:96px}
+.lightbox .poprzednie{left:8px}
+.lightbox .nastepne{right:8px}
 
 @media (hover:hover){
   .btn:hover{background:var(--tusz);color:var(--papier)}
@@ -271,7 +280,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
   .wyposazenie,.okolica{columns:1}
   .wyposazenie{grid-template-columns:1fr}
   .ap-panel{padding:26px 20px 22px;margin:0 calc(var(--rama) * -1)}
-  .lightbox{grid-template-columns:48px 1fr 48px}
+  .lb-tor figure{padding:0 0 max(64px,calc(env(safe-area-inset-bottom) + 40px))}
+  .lb-tor img{width:100%;max-height:calc(100svh - 150px)}
+  .lightbox .poprzednie,.lightbox .nastepne{display:none}
 }
 
 /* ---------- życie i grafika (wersja 2) ---------- */
@@ -875,4 +886,41 @@ h1,h2,h3{overflow-wrap:break-word}
   .stopka-gora > div:nth-child(2){grid-column:1/-1}
   .stopka-apartamenty{grid-template-columns:1fr;gap:36px}
   .stopka .stopka-apartamenty ul,.stopka .stopka-apartamenty div:last-of-type ul{columns:2;column-gap:20px}
+}
+
+/* telefon i tablet: nagłówek przyklejony u góry, język po lewej, logo na środku, menu po prawej (20.12) */
+@media (max-width:1100px){
+  .nav{position:sticky;top:0;z-index:25;background:var(--papier);transition:box-shadow .3s ease}
+  .nav.przewiniete{box-shadow:0 10px 28px -18px rgba(42,41,37,.45)}
+  .nav-prawo .jezyk{display:block;position:absolute;left:calc(var(--rama) + 6px);top:50%;translate:0 -50%}
+  .jezyk-lista{left:0;right:auto}
+  [id]{scroll-margin-top:110px}
+  .menu-mobilne{padding-top:0}
+  .menu-mobilne .gora{display:grid;grid-template-columns:1fr auto 1fr;height:100px;padding:0 10px}
+  .menu-mobilne .gora .logo{grid-column:2}
+  .menu-mobilne .gora .menu-przycisk{grid-column:3;justify-self:end}
+  .menu-mobilne .logo img{width:146px}
+}
+@media (max-width:760px){
+  .nav{grid-template-columns:1fr auto 1fr}
+  .nav .logo{grid-column:2}
+  .nav-prawo{grid-column:3}
+  .nav-prawo .jezyk{left:calc(var(--rama) - 4px)}
+  [id]{scroll-margin-top:84px}
+  .menu-mobilne .gora{height:72px;padding:0}
+  .menu-mobilne .logo img{width:108px}
+}
+
+/* galeria apartamentu: komputer pokazuje 5 zdjęć, telefon przesuwa wszystkie palcem */
+.galeria button:nth-child(n+6):not(.wszystkie){display:none}
+.galeria-ramka{position:relative}
+.galeria-licznik{display:none}
+@media (max-width:760px){
+  .galeria-ramka{margin:0 calc(var(--rama) * -1)}
+  .galeria:not(.jedno){display:flex;margin:0;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .galeria:not(.jedno)::-webkit-scrollbar{display:none}
+  .galeria:not(.jedno) button:not(.wszystkie),.galeria:not(.jedno) button:nth-child(n+4):not(.wszystkie){display:block;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .galeria:not(.jedno) button:not(.wszystkie) img{aspect-ratio:4/3;width:100%;height:auto}
+  .galeria:not(.jedno) .wszystkie{display:none}
+  .galeria-licznik{display:block;position:absolute;right:calc(var(--rama) + 2px);bottom:14px;padding:6px 12px;background:rgba(24,23,21,.62);color:var(--jasny);font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.04em;pointer-events:none}
 }

@@ -307,23 +307,97 @@ document.documentElement.classList.add('js');
     }).observe(formularz);
   }
 
-  /* galeria pełnoekranowa karty apartamentu */
+  /* galeria pełnoekranowa karty apartamentu: pas zdjęć przewijany palcem (scroll-snap), strzałki i klawiatura na komputerze,
+     na telefonie zamykanie ruchem w dół */
   var lb = $('#lightbox');
   if (lb) {
-    var zdjecia = JSON.parse(lb.dataset.zdjecia), nr = 0, obraz = $('img', lb), licznik = $('.licznik', lb), ostatni = null;
-    var pokaz = function (n) { nr = (n + zdjecia.length) % zdjecia.length; obraz.src = zdjecia[nr][0]; obraz.alt = zdjecia[nr][1]; licznik.textContent = (nr + 1) + ' / ' + zdjecia.length; };
-    var otworz = function (n) { ostatni = document.activeElement; pokaz(n); lb.classList.add('otwarte'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('.zamknij', lb).focus(); };
-    var zamknij = function () { lb.classList.remove('otwarte'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (ostatni) ostatni.focus(); };
+    var zdjecia = JSON.parse(lb.dataset.zdjecia), nr = 0, tor = $('.lb-tor', lb), licznik = $('.licznik', lb), ostatni = null, slajdy = [];
+    var ruch = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var zbuduj = function () {
+      if (slajdy.length) return;
+      zdjecia.forEach(function (z, i) {
+        var f = document.createElement('figure'), im = document.createElement('img');
+        im.alt = z[1]; im.decoding = 'async'; im.dataset.src = z[0]; im.draggable = false;
+        f.appendChild(im); tor.appendChild(f); slajdy.push(im);
+      });
+    };
+    var laduj = function (n) { [n - 1, n, n + 1].forEach(function (k) { var im = slajdy[(k + zdjecia.length) % zdjecia.length]; if (im && !im.src) im.src = im.dataset.src; }); };
+    var ustawLicznik = function () { licznik.textContent = (nr + 1) + ' / ' + zdjecia.length; };
+    var idz = function (n, plynnie) {
+      nr = Math.max(0, Math.min(zdjecia.length - 1, n)); laduj(nr); ustawLicznik();
+      tor.scrollTo({ left: nr * tor.clientWidth, behavior: plynnie && ruch ? 'smooth' : 'auto' });
+    };
+    var czeka = false;
+    tor.addEventListener('scroll', function () {
+      if (czeka) return; czeka = true;
+      requestAnimationFrame(function () {
+        czeka = false;
+        var n = Math.round(tor.scrollLeft / Math.max(1, tor.clientWidth));
+        if (n !== nr && n >= 0 && n < zdjecia.length) { nr = n; ustawLicznik(); }
+        laduj(nr);
+      });
+    }, { passive: true });
+    var otworz = function (n) {
+      ostatni = document.activeElement; zbuduj();
+      lb.classList.add('otwarte'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+      idz(n, false); $('.zamknij', lb).focus({ preventScroll: true });
+    };
+    var zamknij = function () {
+      lb.classList.remove('otwarte'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+      tor.style.transform = ''; lb.style.removeProperty('--tlo');
+      if (ostatni) ostatni.focus({ preventScroll: true });
+    };
     $$('[data-zdjecie]').forEach(function (b) { b.addEventListener('click', function () { otworz(+b.dataset.zdjecie); }); });
-    $('.poprzednie', lb).addEventListener('click', function () { pokaz(nr - 1); });
-    $('.nastepne', lb).addEventListener('click', function () { pokaz(nr + 1); });
+    $('.poprzednie', lb).addEventListener('click', function () { idz(nr === 0 ? zdjecia.length - 1 : nr - 1, nr !== 0); });
+    $('.nastepne', lb).addEventListener('click', function () { idz(nr === zdjecia.length - 1 ? 0 : nr + 1, nr !== zdjecia.length - 1); });
     $('.zamknij', lb).addEventListener('click', zamknij);
+    window.addEventListener('resize', function () { if (lb.classList.contains('otwarte')) idz(nr, false); });
     document.addEventListener('keydown', function (e) {
       if (!lb.classList.contains('otwarte')) return;
       if (e.key === 'Escape') zamknij();
-      if (e.key === 'ArrowLeft') pokaz(nr - 1);
-      if (e.key === 'ArrowRight') pokaz(nr + 1);
+      if (e.key === 'ArrowLeft') { e.preventDefault(); idz(nr - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); idz(nr + 1, true); }
     });
+    /* ruch palcem w dół zamyka galerię (poziome przesuwanie zostaje przeglądarce) */
+    var y0 = null, x0 = 0, dy = 0, pion = null;
+    tor.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { y0 = null; return; } y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; pion = null; }, { passive: true });
+    tor.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      var ddy = e.touches[0].clientY - y0, ddx = e.touches[0].clientX - x0;
+      if (pion === null && (Math.abs(ddy) > 8 || Math.abs(ddx) > 8)) pion = Math.abs(ddy) > Math.abs(ddx);
+      if (!pion) return;
+      dy = Math.max(0, ddy);
+      tor.style.transition = 'none';
+      tor.style.transform = 'translate3d(0,' + dy + 'px,0)';
+      lb.style.setProperty('--tlo', String(Math.max(0.35, 1 - dy / 500)));
+    }, { passive: true });
+    tor.addEventListener('touchend', function () {
+      if (y0 === null) return;
+      y0 = null; tor.style.transition = '';
+      if (pion && dy > 110) { zamknij(); return; }
+      tor.style.transform = ''; lb.style.removeProperty('--tlo');
+    });
+  }
+
+  /* galeria na telefonie: pas zdjęć przewijany palcem, licznik w rogu */
+  var galeria = $('.galeria:not(.jedno)');
+  if (galeria) {
+    var fotki = $$('button:not(.wszystkie)', galeria);
+    var ramka = document.createElement('div'), gLicznik = document.createElement('span');
+    ramka.className = 'galeria-ramka'; gLicznik.className = 'galeria-licznik'; gLicznik.setAttribute('aria-hidden', 'true');
+    galeria.parentNode.insertBefore(ramka, galeria); ramka.appendChild(galeria); ramka.appendChild(gLicznik);
+    var gUstaw = function () { var n = Math.round(galeria.scrollLeft / Math.max(1, galeria.clientWidth)); gLicznik.textContent = Math.min(n + 1, fotki.length) + ' / ' + fotki.length; };
+    var gCzeka = false;
+    galeria.addEventListener('scroll', function () { if (gCzeka) return; gCzeka = true; requestAnimationFrame(function () { gCzeka = false; gUstaw(); }); }, { passive: true });
+    gUstaw();
+  }
+
+  /* nagłówek przyklejony na telefonie i tablecie: cień po zjechaniu z góry strony */
+  var nag = $('.nav');
+  if (nag) {
+    var nCzeka = false, nUstaw = function () { nCzeka = false; nag.classList.toggle('przewiniete', window.scrollY > 8); };
+    window.addEventListener('scroll', function () { if (!nCzeka) { nCzeka = true; requestAnimationFrame(nUstaw); } }, { passive: true });
+    nUstaw();
   }
 
   /* film hero stoi, gdy system prosi o ograniczenie ruchu */
