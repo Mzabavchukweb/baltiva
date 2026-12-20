@@ -888,25 +888,27 @@ h1,h2,h3{overflow-wrap:break-word}
   .stopka .stopka-apartamenty ul,.stopka .stopka-apartamenty div:last-of-type ul{columns:2;column-gap:20px}
 }
 
-/* telefon i tablet: nagłówek przyklejony u góry, język po lewej, logo na środku, menu po prawej (20.12) */
+/* telefon i tablet: nagłówek przyklejony u góry, menu po lewej, logo na środku, język po prawej (20.12).
+   viewport-fit=cover: tło nagłówka sięga pod pasek statusu iPhone'a, bez pasa przewijanej treści nad nagłówkiem */
 @media (max-width:1100px){
-  .nav{position:sticky;top:0;z-index:25;background:var(--papier);transition:box-shadow .3s ease}
+  .nav{position:sticky;top:0;z-index:25;height:calc(100px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--papier);transition:box-shadow .3s ease}
   .nav.przewiniete{box-shadow:0 10px 28px -18px rgba(42,41,37,.45)}
-  .nav-prawo .jezyk{display:block;position:absolute;left:calc(var(--rama) + 6px);top:50%;translate:0 -50%}
-  .jezyk-lista{left:0;right:auto}
-  [id]{scroll-margin-top:110px}
-  .menu-mobilne{padding-top:0}
+  .nav-prawo .jezyk{display:block}
+  .nav .menu-przycisk{position:absolute;left:calc(var(--rama) + 6px);top:env(safe-area-inset-top);bottom:0;height:44px;margin:auto 0}
+  [id]{scroll-margin-top:calc(110px + env(safe-area-inset-top))}
+  .menu-mobilne{padding-top:env(safe-area-inset-top)}
   .menu-mobilne .gora{display:grid;grid-template-columns:1fr auto 1fr;height:100px;padding:0 10px}
-  .menu-mobilne .gora .logo{grid-column:2}
-  .menu-mobilne .gora .menu-przycisk{grid-column:3;justify-self:end}
+  .menu-mobilne .gora .logo{grid-column:2;grid-row:1}
+  .menu-mobilne .gora .menu-przycisk{grid-column:1;grid-row:1;justify-self:start}
   .menu-mobilne .logo img{width:146px}
+  .okno-rezerwacji{padding-top:env(safe-area-inset-top)}
 }
 @media (max-width:760px){
-  .nav{grid-template-columns:1fr auto 1fr}
+  .nav{grid-template-columns:1fr auto 1fr;height:calc(72px + env(safe-area-inset-top))}
   .nav .logo{grid-column:2}
   .nav-prawo{grid-column:3}
-  .nav-prawo .jezyk{left:calc(var(--rama) - 4px)}
-  [id]{scroll-margin-top:84px}
+  .nav .menu-przycisk{left:var(--rama)}
+  [id]{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
   .menu-mobilne .gora{height:72px;padding:0}
   .menu-mobilne .logo img{width:108px}
 }
@@ -924,3 +926,5 @@ h1,h2,h3{overflow-wrap:break-word}
   .galeria:not(.jedno) .wszystkie{display:none}
   .galeria-licznik{display:block;position:absolute;right:calc(var(--rama) + 2px);bottom:14px;padding:6px 12px;background:rgba(24,23,21,.62);color:var(--jasny);font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.04em;pointer-events:none}
 }
+/* iPhone poziomo przy viewport-fit=cover: treść nie wchodzi pod wycięcie ekranu */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
