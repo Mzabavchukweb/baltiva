@@ -356,3 +356,29 @@ document.documentElement.classList.add('js');
     }).catch(function () {});
   }
 })();
+
+/* Ilustracje sekcji ożywione filmem jak hero (Kling, pętla start = koniec). Obraz zostaje plakatem; film ładuje się dopiero przy sekcji,
+   gra tylko na ekranie, przy „ogranicz ruch” zostaje obraz. Pliki: film/tlo-<nazwa>-1240.mp4 (telefon) i -1860.mp4. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var FILMY = ['pomost', 'stopka', 'wieczor', 'morze', 'gory'];
+  var tel = matchMedia('(max-width:760px)').matches;
+  var widok = new IntersectionObserver(function (w) { w.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); } else e.target.pause(); }); });
+  var blisko = new IntersectionObserver(function (wpisy) {
+    wpisy.forEach(function (w) {
+      if (!w.isIntersecting) return;
+      blisko.unobserve(w.target);
+      var img = w.target, n = (img.currentSrc || img.src).match(/tlo-([a-z]+)\.webp/);
+      if (!n || FILMY.indexOf(n[1]) < 0) return;
+      var v = document.createElement('video');
+      v.className = img.className; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.hidden = img.hidden;
+      v.setAttribute('aria-hidden', 'true'); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.src = img.src.replace(/img\/tlo-[a-z]+\.webp.*$/, 'film/tlo-' + n[1] + (tel ? '-1240' : '-1860') + '.mp4');
+      v.poster = img.currentSrc || img.src;
+      v.addEventListener('playing', function () { img.style.visibility = 'hidden'; }, {once: true});
+      new MutationObserver(function () { v.hidden = img.hidden; }).observe(img, {attributes: true, attributeFilter: ['hidden']});
+      img.after(v); widok.observe(v);
+    });
+  }, {rootMargin: '600px'});
+  [].slice.call(document.querySelectorAll('img.tlo-ilu')).forEach(function (i) { blisko.observe(i); });
+})();
