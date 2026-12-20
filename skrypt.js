@@ -131,7 +131,7 @@ document.documentElement.classList.add('js');
       oknoRez = document.createElement('dialog');
       oknoRez.className = 'okno-rezerwacji';
       oknoRez.setAttribute('aria-labelledby', 'rez-tytul');
-      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="img/znak.webp" width="120" height="56" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
+      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="img/znak.svg" width="200" height="64" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
         '<div class="rez-opis"><p id="rez-tytul">Rezerwacja</p><p class="rez-termin"></p></div>' +
         '<button type="button" class="rez-zamknij">Zamknij</button></div>' +
         '<iframe title="Rezerwacja apartamentu Baltiva" allow="payment"></iframe>';

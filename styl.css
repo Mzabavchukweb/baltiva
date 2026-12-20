@@ -25,17 +25,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 
 /* logo: dwa szczyty Karkonoszy nad falą Bałtyku (złoto jak fala w logo klienta), BALTIVA w Marcellusie */
 .logo{display:flex;flex-direction:column;align-items:center;color:var(--tusz)}
-.logo img{width:46px;height:auto;margin-bottom:8px}
+.logo img{width:66px;height:auto;margin-bottom:7px}   /* fala z logo klienta (brelok), 19.12 */
 .logo span{display:flex;flex-direction:column;align-items:center}
 .logo b{font:400 25px/1 "Marcellus",Georgia,serif;letter-spacing:.2em;margin-right:-.2em}
 .logo small{font:500 7px/1 var(--sans);letter-spacing:.5em;margin:7px -.5em 0 0}
 .stopka .logo,.stopka .logo span{align-items:flex-start}
-.stopka .logo img{width:58px;margin-bottom:12px}
+.stopka .logo img{width:84px;margin-bottom:12px}
 .stopka .logo b{font-size:30px}
 .stopka .logo small{font-size:8px}
-.menu-mobilne .logo{flex-direction:row;gap:12px}
-.menu-mobilne .logo img{width:40px;margin:0}
-.menu-mobilne .logo span{align-items:flex-start}
+.menu-mobilne .logo{flex-direction:column;gap:0}
+.menu-mobilne .logo img{width:50px;margin:0 0 5px}
+.menu-mobilne .logo span{align-items:center}
 .menu-mobilne .logo b{font-size:20px}
 .menu-mobilne .logo small{font-size:5.6px;margin-top:5px}
 
@@ -224,9 +224,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
   .nav{grid-template-columns:auto 1fr;height:72px;padding:0 var(--rama)}
   .nav-lewo,.nav-prawo .btn{display:none}
   .menu-przycisk{display:block}
-  .nav .logo{flex-direction:row;gap:12px}
-  .nav .logo img{width:40px;margin:0}
-  .nav .logo span{align-items:flex-start}
+  .nav .logo{flex-direction:column;gap:0}
+  .nav .logo img{width:50px;margin:0 0 5px}
+  .nav .logo span{align-items:center}
   .nav .logo b{font-size:20px}
   .nav .logo small{font-size:5.6px;margin-top:5px}
   .kadr{height:calc(100svh - 72px - 150px);min-height:440px}
@@ -551,7 +551,7 @@ main,.miejscowosci,footer{overflow-x:clip}
 .okno-rezerwacji::backdrop{background:rgba(24,51,68,.5)}
 .rez-gora{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:12px var(--rama);border-bottom:1px solid var(--linia)}
 .rez-gora .logo{flex-direction:row;gap:12px}
-.rez-gora .logo img{width:38px;margin:0}
+.rez-gora .logo img{width:52px;margin:0}
 .rez-gora .logo b{font-size:20px}
 .rez-opis{margin-left:auto;text-align:right;min-width:0}
 .rez-opis #rez-tytul{font:400 22px/1.1 var(--serif)}
@@ -707,7 +707,7 @@ a.pinezka{cursor:pointer}
 .stopka address{line-height:1.6}
 .stopka address + address{margin-top:18px}
 .stopka address b{display:block;font-weight:500;color:var(--tusz)}
-.stopka .logo img{width:72px}
+.stopka .logo img{width:104px}
 .stopka .logo b{font-size:38px}
 .stopka .logo small{font-size:9px}
 .stopka .haslo{margin-top:14px;font:400 22px/1.3 var(--serif);color:var(--tusz)}
