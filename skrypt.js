@@ -160,7 +160,7 @@ document.documentElement.classList.add('js');
       oknoRez.className = 'okno-rezerwacji';
       oknoRez.setAttribute('aria-labelledby', 'rez-tytul');
       var znak = $('.logo img') ? $('.logo img').getAttribute('src') : 'img/znak.svg';   /* ta sama ścieżka co logo strony (także w /de/ i /en/) */
-      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="' + znak + '" width="200" height="64" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
+      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="' + znak + '" width="200" height="80" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
         '<div class="rez-opis"><p id="rez-tytul">' + T.rezerwacja + '</p><p class="rez-termin"></p></div>' +
         '<button type="button" class="rez-zamknij">' + T.zamknij + '</button></div>' +
         '<iframe title="' + T.ramka + '" allow="payment"></iframe>';
