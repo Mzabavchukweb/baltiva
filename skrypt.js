@@ -4,6 +4,37 @@ document.documentElement.classList.add('js');
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
+  /* teksty skryptu w języku strony (lang w <html>: pl, de, en) */
+  var JEZYK = ['pl', 'de', 'en'].indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : 'pl';
+  var T = {
+    pl: { miesiace: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'],
+      miesiaceD: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
+      dni: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], dzien: function (d, m, r) { return d + ' ' + m + ' ' + r; },
+      noce: function (n) { return n + (n === 1 ? ' noc' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? ' noce' : ' nocy'); },
+      zakres: ' do ', od: 'od ', wybierzWyjazd: 'Wybierz dzień wyjazdu.', wybierzPrzyjazd: 'Wybierz dzień przyjazdu.', wybierzDaty: 'Wybierz daty przyjazdu i wyjazdu.',
+      rezerwacja: 'Rezerwacja', zamknij: 'Zamknij', ramka: 'Rezerwacja apartamentu Baltiva',
+      telKrotki: 'Numer ma za mało cyfr. Wpisz cały numer telefonu.', telPusty: 'Wpisz numer telefonu, żebyśmy mogli oddzwonić.',
+      wysylam: 'Wysyłam…', bladWysylki: 'Nie udało się wysłać. Spróbuj jeszcze raz albo zadzwoń do nas.',
+      pogoda: function (a, b, z) { return 'Świnoujście <b>' + a + '</b> · Szklarska Poręba <b>' + b + '</b><span class="zachod"> · zachód słońca nad morzem <b>' + z + '</b></span>'; } },
+    de: { miesiace: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+      dni: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], dzien: function (d, m, r) { return d + '. ' + m + ' ' + r; },
+      noce: function (n) { return n + (n === 1 ? ' Nacht' : ' Nächte'); },
+      zakres: ' bis ', od: 'ab ', wybierzWyjazd: 'Wählen Sie den Abreisetag.', wybierzPrzyjazd: 'Wählen Sie den Anreisetag.', wybierzDaty: 'Wählen Sie An- und Abreisedatum.',
+      rezerwacja: 'Buchung', zamknij: 'Schließen', ramka: 'Buchung eines Baltiva-Apartments',
+      telKrotki: 'Die Nummer hat zu wenige Ziffern. Bitte geben Sie die vollständige Telefonnummer ein.', telPusty: 'Bitte geben Sie Ihre Telefonnummer ein, damit wir Sie zurückrufen können.',
+      wysylam: 'Wird gesendet…', bladWysylki: 'Das Senden hat nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie uns an.',
+      pogoda: function (a, b, z) { return 'Świnoujście <b>' + a + '</b> · Szklarska Poręba <b>' + b + '</b><span class="zachod"> · Sonnenuntergang am Meer <b>' + z + '</b></span>'; } },
+    en: { miesiace: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      dni: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], dzien: function (d, m, r) { return d + ' ' + m + ' ' + r; },
+      noce: function (n) { return n + (n === 1 ? ' night' : ' nights'); },
+      zakres: ' to ', od: 'from ', wybierzWyjazd: 'Choose your departure date.', wybierzPrzyjazd: 'Choose your arrival date.', wybierzDaty: 'Choose your arrival and departure dates.',
+      rezerwacja: 'Booking', zamknij: 'Close', ramka: 'Book a Baltiva apartment',
+      telKrotki: 'The number is too short. Please enter your full phone number.', telPusty: 'Please enter your phone number so we can call you back.',
+      wysylam: 'Sending…', bladWysylki: 'Sending failed. Please try again or give us a call.',
+      pogoda: function (a, b, z) { return 'Świnoujście <b>' + a + '</b> · Szklarska Poręba <b>' + b + '</b><span class="zachod"> · sunset over the sea <b>' + z + '</b></span>'; } }
+  }[JEZYK];
+  T.miesiaceD = T.miesiaceD || T.miesiace;
+
   /* przełącznik języka w nagłówku */
   var jezyk = $('.jezyk-przycisk'), jezykLista = $('#jezyk-lista');
   if (jezyk && jezykLista) {
@@ -31,12 +62,10 @@ document.documentElement.classList.add('js');
 
   /* daty: przyjazd od dziś, wyjazd co najmniej dzień po przyjeździe */
   var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-  /* kalendarz pobytu: przyjazd i wyjazd w jednym polu, daty po polsku */
-  var MIESIACE = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
-  var MIESIACE_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
-  var DNI = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
-  var dataPl = function (s) { var p = s.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
-  var noce = function (n) { return n + (n === 1 ? ' noc' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14)) ? ' noce' : ' nocy'); };
+  /* kalendarz pobytu: przyjazd i wyjazd w jednym polu, daty w języku strony */
+  var MIESIACE = T.miesiace, MIESIACE_D = T.miesiaceD, DNI = T.dni;
+  var dataPl = function (s) { var p = s.split('-'); return JEZYK === 'en' ? p[2] + '/' + p[1] + '/' + p[0] : p[2] + '.' + p[1] + '.' + p[0]; };
+  var noce = T.noce;
 
   $$('form[data-rezerwacja]').forEach(function (form) {
     var pole = $('[data-termin]', form), od = $('[name=przyjazd]', form), doo = $('[name=wyjazd]', form);
@@ -45,9 +74,9 @@ document.documentElement.classList.add('js');
     widok.setDate(1);
 
     function opisz() {
-      if (od.value && doo.value) pole.value = dataPl(od.value) + ' do ' + dataPl(doo.value) + ', ' + noce(Math.round((new Date(doo.value) - new Date(od.value)) / 864e5));
-      else pole.value = od.value ? 'od ' + dataPl(od.value) : '';
-      stan.textContent = od.value && !doo.value ? 'Wybierz dzień wyjazdu.' : od.value ? '' : 'Wybierz dzień przyjazdu.';
+      if (od.value && doo.value) pole.value = dataPl(od.value) + T.zakres + dataPl(doo.value) + ', ' + noce(Math.round((new Date(doo.value) - new Date(od.value)) / 864e5));
+      else pole.value = od.value ? T.od + dataPl(od.value) : '';
+      stan.textContent = od.value && !doo.value ? T.wybierzWyjazd : od.value ? '' : T.wybierzPrzyjazd;
     }
 
     function rysuj() {
@@ -59,7 +88,7 @@ document.documentElement.classList.add('js');
         for (var i = (pierwszy.getDay() + 6) % 7; i > 0; i--) html += '<span></span>';
         for (var d = 1, ostatni = new Date(rok, mies + 1, 0).getDate(); d <= ostatni; d++) {
           var data = iso(new Date(rok, mies, d)), klasa = data === od.value ? 'start' : data === doo.value ? 'koniec' : (od.value && doo.value && data > od.value && data < doo.value) ? 'w-zakresie' : '';
-          html += '<button type="button" data-dzien="' + data + '" class="' + klasa + '" aria-label="' + d + ' ' + MIESIACE_D[mies] + ' ' + rok + '" aria-pressed="' + (klasa !== '') + '"' + (data < dzis ? ' disabled' : '') + '>' + d + '</button>';
+          html += '<button type="button" data-dzien="' + data + '" class="' + klasa + '" aria-label="' + T.dzien(d, MIESIACE_D[mies], rok) + '" aria-pressed="' + (klasa !== '') + '"' + (data < dzis ? ' disabled' : '') + '>' + d + '</button>';
         }
         html += '</div></div>';
       }
@@ -105,7 +134,7 @@ document.documentElement.classList.add('js');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!od.value || !doo.value) { blad.textContent = 'Wybierz daty przyjazdu i wyjazdu.'; otworz(); return; }
+      if (!od.value || !doo.value) { blad.textContent = T.wybierzDaty; otworz(); return; }
       var miasto = $('[name=miejsce]', form);
       var opis = [form.dataset.nazwa || (miasto ? miasto.options[miasto.selectedIndex].text.split(/[,:]/)[0] : ''), pole.value, goscie.options[goscie.selectedIndex].text].filter(Boolean).join(' · ');
       pokazRezerwacje(adresRezerwacji(form, miasto ? miasto.value : form.dataset.miejsce, od.value, doo.value), opis);
@@ -116,12 +145,11 @@ document.documentElement.classList.add('js');
   var SILNIK = 'https://be.guestsage.com/', OBIEKT = '74937a21-12a9-460d-8c7d-3679c99b2313';
   var KATEGORIE = { swinoujscie: '441', szklarska: '439' };
   function adresRezerwacji(form, miasto, przyjazd, wyjazd) {
-    var jezyk = ['pl', 'de', 'en'].indexOf(document.documentElement.lang) >= 0 ? document.documentElement.lang : 'pl';
     var goscie = parseInt($('[name=goscie]', form).value, 10) || 2;
     var p = new URLSearchParams({ arrivalDate: przyjazd, departureDate: wyjazd, personsCount: String(goscie), view: 'offers', currency: 'PLN' });
     if (KATEGORIE[miasto]) p.set('filterCategoryId', KATEGORIE[miasto]);
     if (form.dataset.pokoj) p.set('featuredRoomTypeId', form.dataset.pokoj);
-    return SILNIK + jezyk + '/' + OBIEKT + '?' + p.toString();
+    return SILNIK + JEZYK + '/' + OBIEKT + '?' + p.toString();
   }
 
   /* rezerwacja w oknie na stronie: silnik GuestSage w ramce, gość nie wychodzi z Baltivy */
@@ -131,10 +159,11 @@ document.documentElement.classList.add('js');
       oknoRez = document.createElement('dialog');
       oknoRez.className = 'okno-rezerwacji';
       oknoRez.setAttribute('aria-labelledby', 'rez-tytul');
-      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="img/znak.svg" width="200" height="64" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
-        '<div class="rez-opis"><p id="rez-tytul">Rezerwacja</p><p class="rez-termin"></p></div>' +
-        '<button type="button" class="rez-zamknij">Zamknij</button></div>' +
-        '<iframe title="Rezerwacja apartamentu Baltiva" allow="payment"></iframe>';
+      var znak = $('.logo img') ? $('.logo img').getAttribute('src') : 'img/znak.svg';   /* ta sama ścieżka co logo strony (także w /de/ i /en/) */
+      oknoRez.innerHTML = '<div class="rez-gora"><span class="logo"><img src="' + znak + '" width="200" height="64" alt=""><span><b>BALTIVA</b><small>APARTMENT MANAGEMENT</small></span></span>' +
+        '<div class="rez-opis"><p id="rez-tytul">' + T.rezerwacja + '</p><p class="rez-termin"></p></div>' +
+        '<button type="button" class="rez-zamknij">' + T.zamknij + '</button></div>' +
+        '<iframe title="' + T.ramka + '" allow="payment"></iframe>';
       document.body.appendChild(oknoRez);
       $('.rez-zamknij', oknoRez).addEventListener('click', function () { oknoRez.close(); });
       oknoRez.addEventListener('close', function () { document.body.style.overflow = ''; });
@@ -145,22 +174,27 @@ document.documentElement.classList.add('js');
     oknoRez.showModal();
   }
 
-  /* wycena dla właścicieli: wymagany tylko telefon; na stronie docelowej wysyłka do WordPressa (admin-ajax) */
+  /* wycena dla właścicieli: wymagany tylko telefon; z atrybutem action wysyłka do formularz.php (odpowiedź JSON {ok}),
+     bez action (podgląd koncepcji) tylko podziękowanie */
   $$('form[data-wycena]').forEach(function (form) {
-    var tel = $('[name=telefon]', form), blad = $('.blad-formularza', form);
+    var tel = $('[name=telefon]', form), blad = $('.blad-formularza', form), przycisk = $('[type=submit]', form), napis = przycisk.textContent;
     tel.addEventListener('input', function () { blad.textContent = ''; tel.removeAttribute('aria-invalid'); });
+    var dziekuj = function () { var dzieki = form.nextElementSibling; form.hidden = true; dzieki.hidden = false; dzieki.focus(); };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (tel.value.replace(/\D/g, '').length < 9) {
-        blad.textContent = tel.value ? 'Numer ma za mało cyfr. Wpisz cały numer telefonu.' : 'Wpisz numer telefonu, żebyśmy mogli oddzwonić.';
+        blad.textContent = tel.value ? T.telKrotki : T.telPusty;
         tel.setAttribute('aria-invalid', 'true');
         tel.focus();
         return;
       }
-      var dzieki = form.nextElementSibling;
-      form.hidden = true;
-      dzieki.hidden = false;
-      dzieki.focus();
+      if (!form.getAttribute('action')) { dziekuj(); return; }
+      var dane = new FormData(form); dane.append('jezyk', JEZYK);
+      przycisk.disabled = true; przycisk.textContent = T.wysylam; blad.textContent = '';
+      fetch(form.getAttribute('action'), { method: 'POST', body: dane, headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(); }); })
+        .then(dziekuj)
+        .catch(function () { blad.textContent = T.bladWysylki; przycisk.disabled = false; przycisk.textContent = napis; });
     });
   });
 
@@ -317,7 +351,7 @@ document.documentElement.classList.add('js');
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=53.92,50.83&longitude=14.27,15.52&current=temperature_2m&daily=sunset&timezone=Europe%2FWarsaw&forecast_days=1';
     fetch(url).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
       var t = function (i) { return Math.round(d[i].current.temperature_2m).toString().replace('-', '\u2212') + '\u00b0'; };
-      pogoda.innerHTML = 'Świnoujście <b>' + t(0) + '</b> · Szklarska Poręba <b>' + t(1) + '</b><span class="zachod"> · zachód słońca nad morzem <b>' + d[0].daily.sunset[0].slice(11, 16) + '</b></span>';
+      pogoda.innerHTML = T.pogoda(t(0), t(1), d[0].daily.sunset[0].slice(11, 16));
       pogoda.hidden = false;
     }).catch(function () {});
   }

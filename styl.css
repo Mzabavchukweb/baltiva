@@ -1,3 +1,12 @@
+/* czcionki z własnego serwera (Forum, Marcellus, Figtree, licencja SIL OFL), bez łączenia z Google */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/figtree-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/figtree-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(fonty/figtree-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(fonty/figtree-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/forum-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/forum-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/marcellus-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(fonty/marcellus-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Baltiva, koncepcja 5 dopracowana: wspólne style strony głównej i karty apartamentu. */
 :root{
   --papier:#f8f4ef; --papier-2:#f1ebe2; --tusz:#2a2925; --tekst:#45423b; --szary:#66625a; --linia:#ddd5c9; --jasny:#fbf6ea; --slonce-tekst:#8f5a14;
@@ -812,3 +821,30 @@ a.pinezka{cursor:pointer}
 
 /* telefon: przyciski w jednej linii */
 @media (max-width:480px){.btn{padding:0 16px;letter-spacing:.05em}}
+
+/* pułapka na boty w formularzach: pole niewidoczne dla ludzi i czytników */
+.pulapka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* strony prawne: polityka prywatności, regulamin, dane firmy */
+.prawne{max-width:760px;margin:0 auto;padding:clamp(48px,6vw,80px) var(--rama) clamp(64px,8vw,112px)}
+.prawne h1{font-size:clamp(38px,5vw,60px);margin-bottom:12px}
+.prawne h2{font-size:clamp(26px,2.6vw,32px);margin:44px 0 12px}
+.prawne h3{font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:0;margin:24px 0 6px}
+.prawne p{color:var(--tekst);margin-bottom:12px}
+.prawne a{text-decoration:underline;text-underline-offset:3px}
+.prawne-data{color:var(--szary);font-size:15.5px}
+.prawne-dane{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin:28px 0}
+.prawne-dane dt{color:var(--szary)}
+
+/* okienko zgód (zgody.js, tylko z GA4 albo pikselem Meta): oba przyciski jednakowe, tak samo łatwo odmówić jak się zgodzić */
+.zgody{position:fixed;left:var(--rama);right:var(--rama);bottom:20px;z-index:60;max-width:760px;margin:0 auto;padding:22px 24px;background:var(--papier);box-shadow:0 10px 40px rgba(20,30,40,.18);display:grid;gap:16px}
+.zgody[hidden]{display:none}
+.zgody p{font-size:15.5px;color:var(--tekst)}
+.zgody a{text-decoration:underline;text-underline-offset:3px}
+.zgody-przyciski{display:flex;flex-wrap:wrap;gap:10px}
+.zgody-przyciski .btn{flex:1 1 180px}
+.zgody-link{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* „Przejdź do treści” (dodaje narzedzia/buduj.py): widoczny dopiero po fokusie z klawiatury */
+.pomin{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 18px;background:var(--tusz);color:var(--papier);font-size:15px}
+.pomin:focus{top:12px}
