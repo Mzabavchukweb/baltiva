@@ -854,9 +854,25 @@ h1,h2,h3{overflow-wrap:break-word}
 .galeria.jedno{grid-template-columns:1fr}
 .galeria.jedno button:first-child{grid-row:auto}
 .galeria.jedno img{aspect-ratio:16/9;max-height:620px}
-/* „Kiedy chcesz przyjechać?”: osobna sekcja na ziemnym tle, przyciski w odwróconych kolorach (Maks, 20.12) */
-.stopka-zaproszenie{--ziemia:#6b4a36;background:var(--ziemia);color:var(--jasny);padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px);border-bottom:0;align-items:center}
-.stopka-zaproszenie p{color:var(--jasny)}
-.stopka-zaproszenie .btn-pelny{background:var(--jasny);border-color:var(--jasny);color:var(--tusz)}
+/* „Kiedy chcesz przyjechać?”: pasek na całą szerokość w kolorze przycisku „Sprawdź dostępność”, niski (Maks, 20.12) */
+.stopka-zaproszenie{background:var(--granat);color:var(--jasny);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:clamp(26px,3vw,40px) max(var(--rama),calc(50vw - 50%));border-bottom:0;align-items:center}
+.stopka-zaproszenie p{color:var(--jasny);font-size:clamp(30px,3vw,44px);max-width:none}
+.stopka-zaproszenie .btn-pelny{background:var(--jasny);border-color:var(--jasny);color:var(--granat)}
 .stopka-zaproszenie .strzalka{color:var(--jasny)}
-@media (max-width:760px){.stopka-zaproszenie{padding:32px 22px 34px;margin-left:calc(var(--rama) * -.25);margin-right:calc(var(--rama) * -.25)}}
+@media (max-width:760px){.stopka-zaproszenie{padding:28px var(--rama) 30px;gap:18px;align-items:flex-start}.stopka-zaproszenie .akcje{gap:6px 22px}.stopka-zaproszenie p{font-size:32px}}
+/* stopka: marka, adresy, kontakt w jednym rzędzie; pod spodem katalog apartamentów w kolumnach (Maks 20.12: lepszy układ) */
+.stopka-gora{grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+.stopka-apartamenty{display:grid;grid-template-columns:3fr 2fr;gap:28px clamp(40px,5vw,88px);margin-top:clamp(56px,6vw,88px);padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--linia)}
+.stopka-apartamenty h3 a{color:inherit}
+.stopka .stopka-apartamenty ul{display:block;columns:3;column-gap:28px}
+.stopka .stopka-apartamenty div:last-of-type ul{columns:2}
+.stopka-apartamenty li{break-inside:avoid}
+.stopka-apartamenty li a{display:inline-block;padding:5px 0;font-size:15.5px;color:var(--tekst)}
+.stopka-wszystkie{grid-column:1/-1}
+@media (hover:hover) and (pointer:fine){.stopka-apartamenty a:hover{opacity:.6}}
+@media (max-width:760px){
+  .stopka-gora{grid-template-columns:1fr 1fr}
+  .stopka-gora > div:nth-child(2){grid-column:1/-1}
+  .stopka-apartamenty{grid-template-columns:1fr;gap:36px}
+  .stopka .stopka-apartamenty ul,.stopka .stopka-apartamenty div:last-of-type ul{columns:2;column-gap:20px}
+}
