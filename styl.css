@@ -34,9 +34,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 
 /* logo: dwa szczyty Karkonoszy nad falą Bałtyku (złoto jak fala w logo klienta), BALTIVA w Marcellusie */
 .logo{display:block;line-height:0}   /* logo 1:1 z wzoru klienta (WhatsApp, Astra), 20.12 */
-.logo img{width:190px;height:auto}
-.stopka .logo img{width:300px}
-.menu-mobilne .logo img{width:140px}
+.logo img{width:146px;height:auto}
+.stopka .logo img{width:210px}
+.menu-mobilne .logo img{width:108px}
 
 /* nawigacja */
 .nav{position:relative;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100px;padding:0 calc(var(--rama) + 10px)}
@@ -198,7 +198,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
   .btn:hover{background:var(--tusz);color:var(--papier)}
   .btn-pelny:hover{background:#45433d;border-color:#45433d}
   .galeria .wszystkie:hover{background:var(--tusz);color:var(--papier);border-color:var(--tusz)}
-  .strzalka:hover,.nav a:hover,.stopka a:hover,.okruszki a:hover{opacity:.6}
+  .strzalka:hover,.nav a:not(.logo):hover,.stopka a:hover,.okruszki a:hover{opacity:.6}
   .karta-zdjecie:hover img,.galeria button:hover img{transform:scale(1.035)}
   .miasta button:hover{color:var(--tusz)}
 }
@@ -225,7 +225,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
   .nav{grid-template-columns:auto 1fr;height:72px;padding:0 var(--rama)}
   .nav-lewo,.nav-prawo .btn{display:none}
   .menu-przycisk{display:block}
-  .nav .logo img{width:136px}
+  .nav .logo img{width:108px}
   .kadr{height:calc(100svh - 72px - 150px);min-height:440px}
   .wspolrzedne{display:none}
   .rezerwacja{position:relative;left:auto;transform:none;width:auto;margin:-96px var(--rama) 0;grid-template-columns:1fr 1fr}
@@ -548,7 +548,7 @@ main,.miejscowosci,footer{overflow-x:clip}
 .okno-rezerwacji[open]{display:flex;flex-direction:column}
 .okno-rezerwacji::backdrop{background:rgba(24,51,68,.5)}
 .rez-gora{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:12px var(--rama);border-bottom:1px solid var(--linia)}
-.rez-gora .logo img{width:120px}
+.rez-gora .logo img{width:100px}
 .rez-opis{margin-left:auto;text-align:right;min-width:0}
 .rez-opis #rez-tytul{font:400 22px/1.1 var(--serif)}
 .rez-termin{font-size:15.5px;color:var(--szary);margin-top:4px}
@@ -707,7 +707,7 @@ a.pinezka{cursor:pointer}
 /* podstrona apartamentów: ocena gości i opinia obok tytułu */
 .lista-glowa .lead{font-size:19px}
 @media (max-width:1100px){.stopka-gora{grid-template-columns:1fr 1fr}.stopka-marka{grid-column:1/-1}}
-@media (max-width:600px){.stopka .logo img{width:240px}}
+@media (max-width:600px){.stopka .logo img{width:180px}}
 @media (max-width:760px){
   .lista-glowa .lead{font-size:17.5px}
   .stopka-zaproszenie p{font-size:42px}
@@ -842,4 +842,4 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (max-width:360px){.ap-panel .wa-pytanie{white-space:normal;line-height:1.3;padding:10px 14px}}
 /* okruszki na telefonie: bez bieżącej strony (jest zaraz niżej jako nagłówek), ścieżka mieści się w jednym wierszu */
 @media (max-width:600px){.okruszki [aria-current],.okruszki span[aria-hidden]:has(+ [aria-current]){display:none}}
-@media (max-width:600px){.rez-gora .logo img{width:84px}}   /* w pasku okna rezerwacji na telefonie miejsce na podsumowanie */
+@media (max-width:600px){.rez-gora .logo img{width:76px}}   /* w pasku okna rezerwacji na telefonie miejsce na podsumowanie */
