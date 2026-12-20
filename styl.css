@@ -928,3 +928,5 @@ h1,h2,h3{overflow-wrap:break-word}
 }
 /* iPhone poziomo przy viewport-fit=cover: treść nie wchodzi pod wycięcie ekranu */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+/* stopka na telefonie: nagłówki list apartamentów jako cel dotyku min. 44 px, bez zmiany odstępów */
+@media (max-width:760px){.stopka-apartamenty h3 a{display:inline-block;padding:13px 0;margin:-13px 0}}
