@@ -930,3 +930,8 @@ h1,h2,h3{overflow-wrap:break-word}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 /* stopka na telefonie: nagłówki list apartamentów jako cel dotyku min. 44 px, bez zmiany odstępów */
 @media (max-width:760px){.stopka-apartamenty h3 a{display:inline-block;padding:13px 0;margin:-13px 0}}
+/* telefon i tablet (21.12): Safari 26 na iPhonie barwi pas pod paskiem statusu kolorem przyklejonego elementu przy górnej
+   krawędzi. Warstwa ziarna (body::before, fixed na cały ekran) była tym elementem, więc nad nagłówkiem prześwitywała
+   przewijana treść. Ziarno zaczyna się pod nagłówkiem (nagłówek ma pełne tło, ziarna i tak w nim nie widać). */
+@media (max-width:1100px){body::before{top:calc(100px + env(safe-area-inset-top))}}
+@media (max-width:760px){body::before{top:calc(72px + env(safe-area-inset-top))}}
