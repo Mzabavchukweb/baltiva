@@ -36,6 +36,43 @@
     stan();
   });
 
+  /* apartamenty w wersji granat: duże zdjęcie wybranego apartamentu, obok lista nazw; kliknięcie nazwy zmienia zdjęcie
+     i rozwija opis (bez skryptu zostają zwykłe rzędy ze zdjęciem i opisem) */
+  [].forEach.call(document.querySelectorAll('[data-kino]'), function (miasto, nrMiasta) {
+    var rzedy = [].slice.call(miasto.querySelectorAll(':scope > .rzad'));
+    if (rzedy.length < 2) return;
+    var kino = document.createElement('div'), zdjecia = document.createElement('div'), lista = document.createElement('div');
+    kino.className = 'kino'; zdjecia.className = 'kino-zdjecia'; lista.className = 'kino-lista';
+    miasto.insertBefore(kino, rzedy[0]);
+    kino.appendChild(zdjecia); kino.appendChild(lista);
+    var przyciski = rzedy.map(function (rzad, n) {
+      var zdjecie = rzad.querySelector('.rzad-zdjecie'), tekst = rzad.querySelector('.rzad-tekst'), h3 = tekst.querySelector('h3');
+      var szczegoly = document.createElement('div'), id = 'kino-' + nrMiasta + '-' + n;
+      szczegoly.className = 'kino-szczegoly'; szczegoly.id = id;
+      while (h3.nextSibling) szczegoly.appendChild(h3.nextSibling);
+      tekst.appendChild(szczegoly);
+      var przycisk = document.createElement('button');
+      przycisk.type = 'button'; przycisk.className = 'kino-nazwa'; przycisk.setAttribute('aria-controls', id);
+      przycisk.textContent = h3.textContent.trim();
+      h3.textContent = ''; h3.appendChild(przycisk);
+      zdjecia.appendChild(zdjecie);
+      lista.appendChild(rzad);
+      return { przycisk: przycisk, zdjecie: zdjecie, szczegoly: szczegoly, rzad: rzad };
+    });
+    var pokaz = function (wybrany) {
+      przyciski.forEach(function (p) {
+        var ten = p === wybrany;
+        p.przycisk.setAttribute('aria-expanded', String(ten));
+        p.szczegoly.hidden = !ten;
+        p.zdjecie.classList.toggle('aktywne', ten);
+        p.rzad.classList.toggle('wybrany', ten);
+        if (ten) p.zdjecie.removeAttribute('tabindex'); else p.zdjecie.setAttribute('tabindex', '-1');
+      });
+    };
+    przyciski.forEach(function (p) { p.przycisk.addEventListener('click', function () { pokaz(p); }); });
+    pokaz(przyciski[0]);
+  });
+
   /* pytania: lista po lewej, po prawej odpowiedź na wybrane pytanie (na telefonie wszystkie odpowiedzi zostają widoczne) */
   [].forEach.call(document.querySelectorAll('[data-pytania]'), function (uklad) {
     var przyciski = [].slice.call(uklad.querySelectorAll('.pytania-lista button'));
