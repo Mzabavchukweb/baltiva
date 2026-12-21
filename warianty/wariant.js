@@ -28,4 +28,18 @@
     window.addEventListener('resize', stan);
     stan();
   });
+
+  /* pytania: lista po lewej, po prawej odpowiedź na wybrane pytanie (na telefonie wszystkie odpowiedzi zostają widoczne) */
+  [].forEach.call(document.querySelectorAll('[data-pytania]'), function (uklad) {
+    var przyciski = [].slice.call(uklad.querySelectorAll('.pytania-lista button'));
+    var pokaz = function (wybrany) {
+      przyciski.forEach(function (b) {
+        b.setAttribute('aria-expanded', String(b === wybrany));
+        document.getElementById(b.getAttribute('aria-controls')).classList.toggle('schowana', b !== wybrany);
+      });
+    };
+    przyciski.forEach(function (b) { b.addEventListener('click', function () { pokaz(b); }); });
+    uklad.classList.add('aktywne');
+    pokaz(przyciski[0]);
+  });
 })();
