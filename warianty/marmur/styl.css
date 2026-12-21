@@ -1,0 +1,317 @@
+/* czcionki z własnego serwera (Marcellus, Figtree, licencja SIL OFL), te same pliki co w wersji podstawowej */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonty/figtree-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonty/figtree-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(../../fonty/figtree-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(../../fonty/figtree-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonty/marcellus-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonty/marcellus-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Baltiva, wersja „Marmur”: jasna, spokojna, jak magazyn o wnętrzach (biel, marmur, granat, złoto z breloka).
+   Własny układ: pierwszy ekran dzielony na pół (tytuł i rezerwacja po lewej, zdjęcie z brelokiem po prawej),
+   apartamenty w przesuwanych rzędach dla każdej miejscowości, sekcja właścicieli jako zdjęcie na pół szerokości. */
+:root{
+  --biel:#fff; --marmur:#f4f2ed; --kamien:#e8e4dc; --granat:#1b2a3d; --granat-noc:#16233a; --tekst:#36414f; --szary:#5d6772; --linia:#d8d3ca;
+  --zloto:#b8894a; --zloto-tekst:#85602f;
+  --serif:"Marcellus",Georgia,serif;
+  --sans:"Figtree",system-ui,sans-serif;
+  --rama:clamp(20px,4.4vw,72px);
+  --odstep:clamp(72px,9vw,144px);
+  --nag:88px;
+  --etykieta:500 12px/1.2 var(--sans);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nag) + 24px)}
+body{background:var(--biel);color:var(--tekst);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--zloto);outline-offset:3px}
+.pomin{position:absolute;left:-999px;top:0;z-index:60;padding:12px 18px;background:var(--granat);color:var(--biel)}
+.pomin:focus{left:0}
+.wrap{width:min(100% - 2*var(--rama),1240px);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--granat);text-wrap:balance}
+h2{font-size:clamp(32px,3.9vw,56px);line-height:1.08}
+.sekcja{padding:var(--odstep) 0}
+.lead{max-width:48ch;font-size:clamp(17px,1.35vw,19px)}
+.dwie-kolumny{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:20px clamp(32px,6vw,104px);margin-bottom:clamp(36px,4.6vw,64px)}
+
+/* przyciski: granatowy prostokąt, obrys w nagłówku, podkreślony tekst jako działanie drugiego planu */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid var(--granat);border-radius:0;background:var(--granat);color:var(--biel);font:500 15px/1.2 var(--sans);letter-spacing:.02em;text-align:center;white-space:nowrap;cursor:pointer}
+.btn-kontur{background:none;color:var(--granat)}
+.btn-jasny{border-color:var(--biel);background:var(--biel);color:var(--granat)}
+.btn:disabled{opacity:.6;cursor:default}
+.link{display:inline-block;padding:20px 0 5px;border:0;border-bottom:1px solid var(--zloto);border-radius:0;background:none;font:500 15px/1.2 var(--sans);letter-spacing:.02em;color:var(--granat);cursor:pointer}
+.link-jasny{color:var(--biel)}
+
+/* nagłówek: logo po lewej, menu zwykłym tekstem po prawej */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(20px,3vw,48px);height:var(--nag);padding:0 var(--rama);background:var(--biel);transition:box-shadow .3s ease}
+.nav.przewiniete{box-shadow:0 1px 0 var(--linia)}
+.logo img{width:clamp(128px,11vw,160px)}
+.nav-linki{display:flex;gap:clamp(18px,2.4vw,40px);margin-left:auto}
+.nav-linki a{padding:14px 0;font-size:15.5px;color:var(--granat);white-space:nowrap}
+.nav-prawo{display:flex;align-items:center;gap:clamp(10px,1.4vw,22px)}
+.nav .btn{min-height:46px;padding:0 22px}
+.jezyk{position:relative}
+.jezyk-przycisk,.menu-przycisk{min-width:44px;min-height:44px;padding:0 6px;border:0;background:none;font:500 15px/1.2 var(--sans);color:var(--granat);cursor:pointer}
+.jezyk-lista{position:absolute;right:0;top:calc(100% + 6px);min-width:160px;padding:8px 0;list-style:none;background:var(--biel);border:1px solid var(--linia);box-shadow:0 24px 50px -30px rgba(27,42,61,.5)}
+.jezyk-lista a{display:block;padding:12px 20px;font-size:15px;color:var(--granat)}
+.jezyk-lista [aria-current]{color:var(--zloto-tekst)}
+.menu-przycisk{display:none}
+.menu-mobilne{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;padding:env(safe-area-inset-top) var(--rama) calc(28px + env(safe-area-inset-bottom));background:var(--biel);visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+.menu-mobilne.otwarte{visibility:visible;opacity:1}
+.menu-mobilne .gora{display:flex;align-items:center;justify-content:space-between;height:72px}
+.menu-logo img{width:128px}
+.menu-mobilne nav{display:grid;margin-top:7vh}
+.menu-mobilne nav a{padding:15px 0;border-bottom:1px solid var(--linia);font:400 30px/1.2 var(--serif);color:var(--granat)}
+.jezyki{display:flex;gap:26px;margin-top:auto;font-size:15px}
+.jezyki a{padding:14px 0;color:var(--szary)}
+.jezyki [aria-current]{color:var(--granat);border-bottom:1px solid var(--zloto)}
+
+/* pierwszy ekran: po lewej tytuł i rezerwacja jak kwit hotelowy, po prawej zdjęcie z brelokiem do krawędzi ekranu */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);height:clamp(580px,calc(100svh - var(--nag)),920px)}
+.hero-tekst{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,4.4vh,46px);padding:clamp(28px,5vh,64px) clamp(28px,4.8vw,80px) clamp(28px,5vh,64px) var(--rama)}
+.hero h1{max-width:11ch;font-size:clamp(40px,min(4.7vw,8.6vh),74px);line-height:1.05}
+.hero-foto{position:relative;overflow:hidden;background:var(--kamien)}
+.hero-foto img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 80%}
+
+.rezerwacja{position:relative;display:grid;width:min(100%,470px);border-top:1px solid var(--granat)}
+.rezerwacja .pole{position:relative;display:grid;grid-template-columns:172px minmax(0,1fr);align-items:center;min-height:62px;border-bottom:1px solid var(--linia)}
+.rezerwacja label{font:var(--etykieta);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--szary)}
+.rezerwacja select,.rezerwacja [data-termin]{width:100%;min-height:60px;padding:0 26px 0 0;border:0;border-radius:0;background:none;-webkit-appearance:none;appearance:none;font:400 17px/1.3 var(--sans);color:var(--granat);cursor:pointer;text-overflow:ellipsis}
+.rezerwacja select:focus-visible,.rezerwacja [data-termin]:focus-visible{outline:0}
+.rezerwacja .pole:focus-within{box-shadow:inset 0 -2px 0 var(--zloto)}
+.rezerwacja [data-termin]::placeholder{color:var(--granat);opacity:1}
+.rezerwacja .pole::after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--granat);border-bottom:1.5px solid var(--granat);rotate:45deg;translate:0 -70%;pointer-events:none}
+.rezerwacja .btn{min-height:58px;margin-top:22px}
+.blad-dat{margin-top:12px;font-size:15px;color:#9a2f1f}
+.blad-dat:empty{display:none}
+.pogoda{font-size:14.5px;color:var(--szary)}
+.pogoda b{font-weight:500;color:var(--granat)}
+
+.kalendarz{position:absolute;z-index:40;top:calc(100% + 8px);left:0;padding:16px 22px 14px;background:var(--biel);border:1px solid var(--linia);box-shadow:0 30px 70px -28px rgba(27,42,61,.55)}
+.kalendarz-gora{position:absolute;left:12px;right:12px;top:14px;display:flex;justify-content:space-between;pointer-events:none}
+.kalendarz-gora button{width:44px;height:44px;border:0;background:none;font:400 28px/1 var(--sans);color:var(--granat);cursor:pointer;pointer-events:auto}
+.kalendarz-gora button:disabled{opacity:.25;cursor:default}
+.kalendarz-miesiace{display:flex;gap:34px}
+.miesiac p{margin-bottom:8px;font:400 19px/44px var(--serif);text-align:center;color:var(--granat)}
+.dni{display:grid;grid-template-columns:repeat(7,44px);row-gap:2px}
+.dzien-tyg{font:500 11.5px/30px var(--sans);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--szary)}
+.dni button{height:44px;border:0;background:none;font:400 15px/1 var(--sans);color:var(--granat);cursor:pointer}
+.dni button:disabled{color:#b4b8be;cursor:default}
+.dni .w-zakresie{background:var(--marmur)}
+.dni .start,.dni .koniec{background:var(--granat);color:var(--biel)}
+.kalendarz-stan{min-height:22px;margin-top:10px;font-size:14px;color:var(--szary)}
+
+/* na szerokim ekranie kalendarz otwiera się obok formularza, na zdjęciu, żeby cały mieścił się w pierwszym ekranie */
+@media (min-width:1281px){
+  .kalendarz{left:calc(100% + 40px);top:50%;translate:0 -50%}
+}
+
+/* okno rezerwacji (silnik GuestSage w ramce) */
+.okno-rezerwacji{width:min(1080px,100vw - 32px);height:min(880px,100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:var(--biel);overflow:hidden}
+.okno-rezerwacji[open]{display:grid;grid-template-rows:auto 1fr}
+.okno-rezerwacji::backdrop{background:rgba(14,22,36,.62)}
+.rez-gora{display:flex;align-items:center;gap:20px;padding:12px 22px;border-bottom:1px solid var(--linia)}
+.rez-gora .logo img{width:118px}
+.rez-opis{flex:1;min-width:0}
+.rez-opis p:first-child{font:400 20px/1.2 var(--serif);color:var(--granat)}
+.rez-termin{font-size:14px;color:var(--szary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rez-zamknij{min-height:44px;padding:0 4px;border:0;border-bottom:1px solid var(--zloto);background:none;font:500 15px/1.2 var(--sans);color:var(--granat);cursor:pointer}
+.okno-rezerwacji iframe{width:100%;height:100%;border:0}
+
+/* apartamenty: wstęp w dwóch kolumnach, potem każdy kierunek jako rząd kart przesuwany w bok */
+.wstep{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:20px clamp(32px,6vw,104px)}
+.miasto{margin-top:clamp(44px,5.6vw,84px)}
+.miasto-gora{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.miasto-nazwa{font-size:clamp(26px,2.7vw,38px);line-height:1.1}
+.miasto-nazwa span{display:block;margin-top:8px;font:400 15.5px/1.3 var(--sans);color:var(--szary)}
+.tor-strzalki{display:flex;gap:10px}
+.tor-strzalki button{width:52px;height:52px;border:1px solid var(--granat);border-radius:50%;background:none;font:400 24px/1 var(--sans);color:var(--granat);cursor:pointer}
+.tor-strzalki button:disabled{border-color:var(--linia);color:var(--linia);cursor:default}
+.tor{display:flex;gap:clamp(18px,2.2vw,34px);padding:26px max(var(--rama),(100% - 1240px)/2) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--rama),(100% - 1240px)/2);scrollbar-width:none}
+.tor::-webkit-scrollbar{display:none}
+.karta{flex:0 0 clamp(272px,28vw,404px);scroll-snap-align:start}
+.karta-zdjecie{display:block;background:var(--kamien)}
+.karta-zdjecie img{aspect-ratio:3/2;object-fit:cover}
+.karta h4{margin-top:20px;font-size:clamp(23px,2vw,27px);line-height:1.15}
+.karta h4 a{display:inline-block;padding:9px 0;margin:-9px 0}
+.miejsce{margin-top:5px;font-size:15px;color:var(--szary)}
+.parametry{display:flex;flex-wrap:wrap;margin-top:12px;list-style:none;font-size:15px;color:var(--zloto-tekst)}
+.parametry li+li::before{content:"·";margin:0 8px;color:var(--szary)}
+.opis{margin-top:10px;font-size:16px}
+.karta .link{margin-top:4px}
+.miasto>.wrap:last-child{margin-top:14px}
+
+/* dla właścicieli: zdjęcie klucza w drzwiach na pół szerokości ekranu, obok tekst i krótki formularz */
+.wlasciciele{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--marmur)}
+.wl-foto{position:relative;min-height:clamp(520px,54vw,760px);background:var(--kamien)}
+.wl-foto img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:12% 50%}
+.wl-tekst{align-self:center;max-width:680px;padding:clamp(56px,7vw,112px) var(--rama) clamp(56px,7vw,112px) clamp(32px,5.5vw,96px)}
+.wl-tekst>p{margin-top:20px}
+.zgloszenie{margin-top:32px}
+.zgloszenie h3{font-size:24px;line-height:1.2}
+.wybor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;border:0}
+.wybor legend{margin-bottom:10px;font:var(--etykieta);letter-spacing:.12em;text-transform:uppercase;color:var(--szary)}
+.wybor label{position:relative;display:block;cursor:pointer}
+.wybor input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wybor span{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 10px;border:1px solid var(--linia);background:var(--biel);font-size:15.5px;text-align:center;color:var(--granat)}
+.wybor input:checked+span{border-color:var(--granat);box-shadow:inset 0 0 0 1px var(--granat)}
+.wybor input:focus-visible+span{outline:2px solid var(--zloto);outline-offset:3px}
+.wiersz-tel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:20px}
+.pole-tel{display:grid;gap:8px}
+.pole-tel label{font:var(--etykieta);letter-spacing:.12em;text-transform:uppercase;color:var(--szary)}
+.pole-tel input{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--linia);border-radius:0;background:var(--biel);font-size:17px;color:var(--granat)}
+.pole-tel input[aria-invalid=true]{border-color:#9a2f1f}
+.blad-formularza{margin-top:8px;font-size:15px;color:#9a2f1f}
+.blad-formularza:empty{display:none}
+.zg-dziekujemy{margin-top:18px;padding:22px 24px;background:var(--biel);border:1px solid var(--linia)}
+.zg-tytul{font:400 24px/1.2 var(--serif);color:var(--granat)}
+.drobne{margin-top:14px;font-size:13.5px;line-height:1.5;color:var(--szary)}
+.drobne a,.wl-tel a{border-bottom:1px solid var(--zloto);color:var(--granat)}
+.wl-tel{margin-top:14px}
+.wl-tel a{display:inline-block;padding:14px 0 2px}
+
+/* basen i sauny: trzy zdjęcia w mozaice */
+.park .dwie-kolumny{align-items:start}
+.park .dwie-kolumny p{max-width:48ch}
+.mozaika{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.mozaika figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.mozaika .duze{grid-row:1/3}
+.mozaika img{height:100%;object-fit:cover}
+.mozaika .duze img{aspect-ratio:3/2}
+figcaption{padding-top:10px;font-size:15px;color:var(--szary)}
+
+/* co masz blisko: morze i góry obok siebie, bez przełączania */
+.blisko{background:var(--marmur)}
+.blisko-kolumny{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,104px)}
+.blisko-kolumny h3{padding-bottom:16px;border-bottom:1px solid var(--granat);font-size:clamp(22px,2vw,26px)}
+.blisko-kolumny ul{list-style:none}
+.blisko-kolumny li{display:grid;grid-template-columns:clamp(96px,9vw,132px) 1fr;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--linia)}
+.odl{font:400 clamp(24px,2.3vw,32px)/1 var(--serif);color:var(--granat);white-space:nowrap}
+.blisko-kolumny b{font-weight:500;color:var(--granat)}
+
+/* gdzie mamy apartamenty: dwie mapy, pod nimi kurorty na trasie rowerowej jako krótka lista ze zdjęciem */
+.mapy{display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);align-items:start;gap:clamp(20px,2.6vw,40px)}
+.mapa-ramka{position:relative}
+.pinezka{position:absolute;display:flex;align-items:center;gap:10px;translate:-9px -9px;color:var(--granat)}
+.pinezka i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--biel);border:4px solid var(--granat);box-shadow:0 0 0 2px var(--biel)}
+.pinezka span{display:flex;flex-direction:column;padding:6px 10px;background:var(--biel);font:400 17px/1.1 var(--serif);white-space:nowrap}
+.pinezka small{margin-top:3px;font:500 12.5px/1.2 var(--sans);color:var(--szary)}
+.pinezka.glowna i{background:var(--zloto)}
+.pinezka.glowna span{padding:8px 10px}
+.p-park{left:75.61%;top:62.79%}
+.p-ahlbeck{left:56.16%;top:47.17%}
+.p-heringsdorf{left:49.16%;top:40.61%}
+.p-bansin{left:40.53%;top:30.85%}
+.p-szklarska{left:51.56%;top:46.45%;translate:-50% -9px;flex-direction:column}
+.p-ahlbeck span,.p-heringsdorf span,.p-bansin span{order:-1}
+.p-ahlbeck,.p-heringsdorf,.p-bansin{translate:calc(-100% + 9px) -9px}
+.rowerem-tytul{margin:clamp(56px,7vw,104px) 0 clamp(24px,3vw,36px);padding-bottom:18px;border-bottom:1px solid var(--granat);font-size:clamp(22px,2vw,26px);line-height:1.2}
+.rowerem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.rowerem-miejsce{display:grid;grid-template-columns:clamp(96px,9vw,128px) minmax(0,1fr);align-items:center;gap:clamp(14px,1.6vw,22px)}
+.rowerem-miejsce img{aspect-ratio:1;object-fit:cover}
+.rowerem-miejsce h3{font-size:24px;line-height:1.15}
+.rowerem-miejsce p{margin-top:6px;font-size:15.5px;line-height:1.5}
+
+/* pytania: wszystkie odpowiedzi widoczne od razu, w dwóch kolumnach */
+.pytania{background:var(--marmur)}
+.pytania h2{margin-bottom:clamp(32px,4vw,56px)}
+.pytania-siatka{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,104px)}
+.pytania-siatka div{padding:26px 0 30px;border-top:1px solid var(--linia)}
+.pytania-siatka div:first-child{grid-row:span 2}
+.pytania-siatka h3{font-size:clamp(21px,1.9vw,25px);line-height:1.25}
+.pytania-siatka p{margin-top:10px}
+
+/* zaproszenie na granatowym pasie i jasna stopka */
+.zaproszenie{padding:clamp(48px,5.6vw,84px) 0;background:var(--granat-noc)}
+.zaproszenie .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.zaproszenie p{font:400 clamp(30px,3.6vw,52px)/1.1 var(--serif);color:var(--biel)}
+.akcje{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.stopka-gora{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,.75fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);padding:clamp(56px,6vw,88px) 0 clamp(36px,4vw,56px)}
+.stopka-marka img{width:min(100%,280px)}
+.stopka h3{margin-bottom:12px;font:var(--etykieta);letter-spacing:.12em;text-transform:uppercase;color:var(--zloto-tekst)}
+.stopka h3 a{display:inline-block;padding:15px 0;margin:-15px 0;color:inherit}
+.stopka address{margin-bottom:16px;font-style:normal;line-height:1.55}
+.stopka address b{display:block;font-weight:500;color:var(--granat)}
+.stopka ul{list-style:none}
+.stopka li a,.stopka-wszystkie a{display:inline-block;min-width:44px;padding:10px 0;color:var(--granat)}
+.stopka-apartamenty{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);padding:clamp(32px,4vw,48px) 0;border-top:1px solid var(--linia)}
+.stopka-apartamenty ul{columns:3 140px;column-gap:24px;font-size:15.5px}
+.stopka-apartamenty li{break-inside:avoid}
+.stopka-wszystkie{grid-column:1/-1}
+.stopka-dol{border-top:1px solid var(--linia);font-size:14px;color:var(--szary)}
+.stopka-dol .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:20px 0}
+.stopka-dol nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.stopka-dol a{display:inline-block;padding:12px 0}
+
+.pasek-mobilny{display:none}
+
+/* stany ukryte sterowane atrybutem hidden */
+.kalendarz[hidden],.wycena-form[hidden],.zg-dziekujemy[hidden],.jezyk-lista[hidden],.pogoda[hidden]{display:none}
+
+/* węższy komputer i tablet: menu pod przyciskiem po prawej */
+@media (max-width:1180px){
+  .nav-linki,.nav .btn{display:none}
+  .nav-prawo{margin-left:auto}
+  .menu-przycisk{display:block}
+  /* węższa kolumna: nazwa pola nad wartością, żeby miejsce i daty mieściły się w całości */
+  .rezerwacja .pole{grid-template-columns:1fr;align-content:center;min-height:72px;padding-top:8px}
+  .rezerwacja select,.rezerwacja [data-termin]{min-height:44px}
+}
+
+@media (max-width:1000px){
+  :root{--nag:76px}
+  .nav{height:calc(var(--nag) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  /* zdjęcie na górze z tytułem na niebie, rezerwacja pod zdjęciem */
+  .hero{grid-template-columns:1fr;height:auto}
+  .hero-tekst{display:contents}
+  .hero-foto{grid-area:1/1;aspect-ratio:1}
+  .hero-foto img{object-position:50% 100%}
+  .hero h1{grid-area:1/1;z-index:1;align-self:start;justify-self:center;max-width:none;padding:clamp(24px,6vw,48px) var(--rama) 0;font-size:clamp(32px,6.4vw,56px);text-align:center}
+  .rezerwacja{width:auto;margin:0 var(--rama)}
+  .rezerwacja,.pogoda{grid-column:1}
+  .rezerwacja{border-top:0}
+  .pogoda{padding:18px var(--rama) 0}
+  .wstep,.dwie-kolumny{grid-template-columns:1fr;align-items:start}
+  .wlasciciele{grid-template-columns:1fr}
+  .wl-foto{min-height:0;aspect-ratio:3/2}
+  .wl-tekst{max-width:none;padding:clamp(40px,7vw,64px) var(--rama)}
+  .rowerem{grid-template-columns:1fr}
+  .stopka-gora{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:760px){
+  :root{--nag:70px;--odstep:64px}
+  body{font-size:16.5px}
+  .logo img{width:118px}
+  .hero-foto{aspect-ratio:4/5}
+  .kalendarz{left:-12px;right:-12px;padding:14px 10px 12px}
+  .kalendarz-miesiace{justify-content:center}
+  .dni{grid-template-columns:repeat(7,minmax(40px,1fr))}
+  .okno-rezerwacji{width:100vw;height:100dvh}
+  .rez-gora{gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+  .rez-gora .logo img{width:92px}
+  .tor-strzalki{display:none}
+  .karta{flex-basis:78vw}
+  .wiersz-tel{grid-template-columns:1fr}
+  .mozaika{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mozaika .duze{grid-column:1/-1;grid-row:auto}
+  .mozaika figure:not(.duze) img{aspect-ratio:4/3}
+  .blisko-kolumny,.mapy,.pytania-siatka,.stopka-gora,.stopka-apartamenty{grid-template-columns:1fr}
+  .pytania-siatka div:first-child{grid-row:auto}
+  .pinezka span{padding:4px 7px;font-size:14px}
+  .pinezka small{font-size:11.5px}
+  .p-park{translate:calc(-100% + 9px) -9px}
+  .p-park span{order:-1}
+  .stopka-apartamenty ul{columns:2 130px}
+  .stopka-dol .wrap{padding-bottom:calc(20px + 72px + env(safe-area-inset-bottom))}
+  /* dolny pasek: pojawia się, gdy formularz rezerwacji zniknie z ekranu */
+  .pasek-mobilny{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--biel);box-shadow:0 -1px 0 var(--linia);translate:0 110%;transition:translate .3s ease}
+  .pasek-mobilny.widoczny{translate:none}
+  .pasek-mobilny .btn{min-height:50px;padding:0 10px}
+  .wa-mobilny,.tel-mobilny{padding:14px 2px;font:500 15px/1.2 var(--sans);color:var(--granat)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .menu-mobilne,.pasek-mobilny,.nav{transition:none}
+}
