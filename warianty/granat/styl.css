@@ -69,7 +69,7 @@ h2{font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.01em}
 /* pierwszy ekran: film na całą wysokość, tytuł w lewym dolnym rogu, rezerwacja w półprzezroczystym pasku na samym dole */
 .hero{position:relative;isolation:isolate;display:grid;grid-template-rows:1fr auto;min-height:100svh}
 .hero-film{position:absolute;inset:0;z-index:-1;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,23,43,.6),rgba(13,23,43,.04) 28%,rgba(13,23,43,.12) 52%,rgba(13,23,43,.78))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(13,23,43,.6),rgba(13,23,43,.04) 28%,rgba(13,23,43,.12) 52%,rgba(13,23,43,.78)),linear-gradient(90deg,rgba(13,23,43,.5),rgba(13,23,43,0) 62%)}
 .hero-tytul{align-self:end;padding:calc(var(--nag) + 24px) var(--rama) clamp(26px,4.6vh,52px)}
 .hero-tytul h1{max-width:12ch;font-size:clamp(46px,min(8.2vw,15.5vh),140px);line-height:.92;letter-spacing:-.015em}
 
@@ -118,9 +118,9 @@ h2{font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.01em}
 .pogoda{margin-top:16px;font-size:14.5px;color:var(--jasny-szary)}
 .pogoda b{font-weight:500;color:var(--krem)}
 .miasta{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px clamp(28px,4.6vw,76px);margin:clamp(48px,6.4vw,104px) 0 clamp(20px,3vw,44px);border-bottom:1px solid var(--linia-ciemna)}
-.miasta button{padding:0 0 clamp(14px,1.8vw,26px);border:0;border-bottom:3px solid transparent;background:none;font:500 clamp(38px,6.1vw,98px)/1 var(--serif);letter-spacing:-.01em;text-align:left;color:transparent;-webkit-text-stroke:1px var(--jasny-szary);cursor:pointer}
-.miasta small{display:block;margin-top:12px;font:400 15px/1.2 var(--sans);letter-spacing:0;color:var(--jasny-szary);-webkit-text-stroke:0}
-.miasta [aria-pressed=true]{border-bottom-color:var(--zloto);color:var(--krem);-webkit-text-stroke:0}
+.miasta button{padding:0 0 clamp(14px,1.8vw,26px);border:0;border-bottom:3px solid transparent;background:none;font:500 clamp(38px,6.1vw,98px)/1 var(--serif);letter-spacing:-.01em;text-align:left;color:rgba(232,224,210,.34);cursor:pointer}
+.miasta small{display:block;margin-top:12px;font:400 15px/1.2 var(--sans);letter-spacing:0;color:var(--jasny-szary)}
+.miasta [aria-pressed=true]{border-bottom-color:var(--zloto);color:var(--krem)}
 .rzad{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5.4vw,96px);padding:clamp(26px,3.4vw,52px) 0}
 .rzad:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .rzad:nth-of-type(even) .rzad-zdjecie{order:2}
@@ -129,8 +129,8 @@ h2{font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.01em}
 .rzad h3{font-size:clamp(36px,4.3vw,66px);line-height:.98}
 .rzad h3 a{display:inline-block;padding:6px 0}
 .miejsce{margin-top:8px;font:italic 500 clamp(19px,1.5vw,22px)/1.3 var(--serif);color:var(--jasny-szary)}
-.parametry{display:flex;flex-wrap:wrap;margin-top:18px;list-style:none;font:var(--wersaliki);line-height:1.8;letter-spacing:.14em;text-transform:uppercase;color:var(--zloto)}
-.parametry li+li::before{content:"·";margin:0 10px;color:var(--jasny-szary)}
+.parametry{display:flex;flex-wrap:wrap;margin-top:18px;list-style:none;font:var(--wersaliki);line-height:1.8;letter-spacing:.14em;text-transform:uppercase;color:var(--jasny)}
+.parametry li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--jasny-szary)}
 .opis{margin-top:14px}
 .lista{margin-top:22px;border-top:1px solid var(--linia-ciemna);font-size:15.5px}
 .lista div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--linia-ciemna)}
@@ -142,7 +142,7 @@ h2{font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.01em}
 /* dla właścicieli: wieczorny kadr z brelokiem jako panoramiczny pas, pod nim tekst i formularz na kremie */
 .wlasciciele{background:var(--krem);color:var(--tekst)}
 .wlasciciele h2,.wlasciciele h3{color:var(--granat)}
-.wl-pas img{aspect-ratio:21/8;object-fit:cover;object-position:50% 72%}
+.wl-film{display:block;width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 72%;background:var(--noc)}
 .wl-uklad{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(32px,6vw,104px);padding:clamp(56px,7vw,112px) 0 var(--odstep)}
 .wl-tekst>p{margin-top:24px;max-width:48ch}
 .wl-tel a,.drobne a{border-bottom:1px solid var(--zloto);color:var(--granat)}
@@ -172,8 +172,8 @@ h2{font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.01em}
 .tryptyk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);height:clamp(300px,37vw,540px)}
 .tryptyk figure{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
 .tryptyk img{height:100%;object-fit:cover}
-figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-transform:uppercase;color:var(--jasny-szary)}
-.tryptyk .szerokie::after{content:"";height:calc(10px + 1.2em * 1.04)}
+figcaption{padding-top:8px;font:italic 500 20px/1.2 var(--serif);color:var(--jasny-szary)}
+.tryptyk .szerokie::after{content:"";height:32px}
 .park-tekst{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:20px clamp(32px,6vw,104px);margin-top:clamp(36px,4.4vw,64px)}
 .park-tekst p{max-width:46ch}
 
@@ -236,8 +236,11 @@ figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-tran
 /* stopka: zaproszenie wielką kursywą po lewej, dane po prawej, logo na samym dole */
 .stopka{background:var(--noc)}
 .stopka-uklad{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:clamp(40px,6vw,104px);padding:var(--odstep) 0 clamp(48px,6vw,88px)}
-.zaproszenie p{font:italic 500 clamp(44px,6.8vw,118px)/.94 var(--serif);letter-spacing:-.01em;color:var(--krem)}
+.zaproszenie{padding:clamp(40px,5vw,80px);background:var(--zloto);color:var(--noc)}
+.zaproszenie p{font:italic 500 clamp(44px,6.4vw,112px)/.94 var(--serif);letter-spacing:-.01em;color:var(--noc)}
 .zaproszenie .akcje{margin-top:clamp(28px,3.4vw,48px)}
+.zaproszenie .btn{border-color:var(--noc);background:var(--noc);color:var(--krem)}
+.zaproszenie .link{border-bottom-color:var(--noc);color:var(--noc)}
 .stopka-dane{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px)}
 .stopka h3{margin-bottom:14px;font:var(--wersaliki);letter-spacing:.16em;text-transform:uppercase;color:var(--zloto)}
 .stopka h3 a{display:inline-block;padding:15px 0;margin:-15px 0;color:inherit}
@@ -257,6 +260,10 @@ figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-tran
 .stopka-dol a{display:inline-block;padding:12px 0}
 
 .pasek-mobilny{display:none}
+
+/* odsłanianie przy przewijaniu (klasę .js dodaje skrypt, opóźnienia kolejnych elementów też) */
+.js .pokaz{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .pokaz.widoczne{opacity:1;translate:none}
 
 /* stany ukryte sterowane atrybutem hidden */
 .miasto[hidden],.kalendarz[hidden],.wycena-form[hidden],.zg-dziekujemy[hidden],.jezyk-lista[hidden],.pogoda[hidden]{display:none}
@@ -290,8 +297,8 @@ figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-tran
   .nav .btn{display:none}
   /* film z tytułem na trzy czwarte ekranu, rezerwacja pod nim na ciemnym tle */
   .hero{min-height:0}
-  .hero-film,.hero::after{inset:0 0 auto;height:min(78svh,150vw)}
-  .hero-tytul{display:flex;align-items:flex-end;min-height:min(78svh,150vw)}
+  .hero-film,.hero::after{inset:0 0 auto;height:min(64svh,130vw)}
+  .hero-tytul{display:flex;align-items:flex-end;min-height:min(64svh,130vw)}
   .hero-tytul h1{font-size:clamp(40px,12.4vw,60px)}
   .rezerwacja{grid-template-columns:1fr 1fr;padding:0;background:var(--noc);-webkit-backdrop-filter:none;backdrop-filter:none}
   .rezerwacja .pole{min-height:76px;margin:0;padding:8px var(--rama) 2px}
@@ -305,13 +312,13 @@ figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-tran
   .okno-rezerwacji{width:100vw;height:100dvh}
   .rez-gora{gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
   .rez-gora .logo img{width:88px}
-  .wl-pas img{aspect-ratio:3/2}
+  .wl-film{aspect-ratio:3/2}
   .tryptyk{grid-template-columns:1fr 1fr;height:auto}
   .tryptyk .szerokie{grid-column:1/-1}
   .tryptyk .szerokie::after{content:none}
   .tryptyk .szerokie img{aspect-ratio:3/2}
   .tryptyk figure:not(.szerokie) img{aspect-ratio:4/3}
-  .pinezka span{padding:4px 7px;font-size:16px}
+  .pinezka span{padding:3px 6px;font-size:14px}
   .pinezka small{font-size:11.5px}
   .p-park{translate:calc(-100% + 9px) -9px}
   .p-park span{order:-1}
@@ -328,5 +335,6 @@ figcaption{padding-top:10px;font:var(--wersaliki);letter-spacing:.16em;text-tran
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .js .pokaz{opacity:1;translate:none;transition:none}
   .menu-mobilne,.pasek-mobilny,.nav{transition:none}
 }

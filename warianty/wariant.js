@@ -2,11 +2,18 @@
 (function () {
   var spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* film w hero nie rusza się, gdy gość ograniczył ruch w ustawieniach systemu */
-  var film = document.querySelector('.hero-film');
-  if (film && spokojnie) {
-    film.removeAttribute('autoplay');
-    film.pause();
+  /* filmy nie ruszają się, gdy gość ograniczył ruch w ustawieniach systemu; zostaje pierwsza klatka */
+  var filmy = [].slice.call(document.querySelectorAll('.hero-film, .okno-film, [data-film-w-widoku]'));
+  if (spokojnie) {
+    filmy.forEach(function (f) { f.removeAttribute('autoplay'); f.pause(); });
+  } else if ('IntersectionObserver' in window) {
+    /* film niżej na stronie ładuje się i gra dopiero, gdy jest na ekranie */
+    var widok = new IntersectionObserver(function (wpisy) {
+      wpisy.forEach(function (w) {
+        if (w.isIntersecting) { var p = w.target.play(); if (p) p.catch(function () {}); } else w.target.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    filmy.filter(function (f) { return f.hasAttribute('data-film-w-widoku'); }).forEach(function (f) { widok.observe(f); });
   }
 
   /* przesuwany rząd apartamentów: strzałki przewijają o jedną kartę i gasną na końcu rzędu */
