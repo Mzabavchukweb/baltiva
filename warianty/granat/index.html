@@ -6,7 +6,7 @@
 <title>Apartamenty Świnoujście i Szklarska Poręba | Baltiva (wersja Granat)</title>
 <meta name="description" content="Propozycja wyglądu strony Baltiva, wersja Granat. Te same treści i apartamenty co w wersji podstawowej.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preload" as="image" href="../film/morze-plakat.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../img/noc-plakat.webp" fetchpriority="high">
 <link rel="icon" href="../../img/favicon.ico" sizes="any"><link rel="icon" href="../../img/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="stylesheet" href="styl.css">
 </head>
@@ -46,12 +46,18 @@
 
 <main id="tresc">
 <div class="hero">
-  <div class="wrap hero-gora">
-    <h1>Apartamenty nad&nbsp;Bałtykiem <em>i&nbsp;w&nbsp;Karkonoszach</em></h1>
+  <h1>Apartamenty nad&nbsp;Bałtykiem i&nbsp;w&nbsp;Karkonoszach</h1>
+  <div class="scena">
+    <video class="hero-film" autoplay muted loop playsinline preload="auto" poster="../img/noc-plakat.webp" aria-label="Ilustracja: latarnia, żaglówki i góry nad zatoką nocą, księżyc odbija się w wodzie">
+      <source src="../film/noc-720.mp4" type="video/mp4" media="(max-width:760px)">
+      <source src="../film/noc-1600.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap">
     <form class="rezerwacja" id="rezerwacja" data-rezerwacja novalidate aria-label="Sprawdź wolne terminy">
       <div class="pole"><label for="r-miejsce">Dokąd</label>
         <select id="r-miejsce" name="miejsce"><option value="swinoujscie">Świnoujście, nad morzem</option><option value="szklarska">Szklarska Poręba, w&nbsp;górach</option></select></div>
-      <div class="pole termin"><label for="r-termin">Kiedy</label><input id="r-termin" data-termin type="text" readonly placeholder="Wybierz daty" autocomplete="off" aria-haspopup="dialog"><input type="hidden" name="przyjazd"><input type="hidden" name="wyjazd">
+      <div class="pole termin"><label for="r-termin">Przyjazd i&nbsp;wyjazd</label><input id="r-termin" data-termin type="text" readonly placeholder="Wybierz daty" autocomplete="off" aria-haspopup="dialog"><input type="hidden" name="przyjazd"><input type="hidden" name="wyjazd">
         <div class="kalendarz" role="dialog" aria-label="Wybierz daty pobytu" hidden>
           <div class="kalendarz-gora"><button type="button" class="poprzedni" aria-label="Poprzedni miesiąc">‹</button><button type="button" class="nastepny" aria-label="Następny miesiąc">›</button></div>
           <div class="kalendarz-miesiace"></div>
@@ -64,12 +70,6 @@
       <p class="blad-dat" role="alert"></p>
     </form>
     <p class="pogoda" data-pogoda hidden></p>
-  </div>
-  <div class="pas">
-    <video class="hero-film" autoplay muted loop playsinline preload="auto" poster="../film/morze-plakat.webp" aria-label="Plaża nad Bałtykiem o zachodzie słońca, widok z góry">
-      <source src="../film/morze-720.mp4" type="video/mp4" media="(max-width:760px)">
-      <source src="../film/morze-1080.mp4" type="video/mp4">
-    </video>
   </div>
 </div>
 
