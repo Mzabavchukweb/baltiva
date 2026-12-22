@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<title>Apartamenty Świnoujście i Szklarska Poręba | Baltiva (wersja A)</title>
+<meta name="description" content="Propozycja wyglądu strony Baltiva, wersja A. Te same treści i apartamenty co w wersji podstawowej.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" as="image" href="../img/brelok-2400.webp" fetchpriority="high">
+<link rel="icon" href="../../img/favicon.ico" sizes="any"><link rel="icon" href="../../img/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="styl.css?v=b5f8f0a0">
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+
+<header class="nav">
+  <div class="nav-lewo">
+    <button class="menu-przycisk" id="menu-otworz" type="button" aria-expanded="false" aria-controls="menu"><span class="kreski" aria-hidden="true"></span>Menu</button>
+    <a class="logo" href="./" aria-label="Baltiva Apartment Management, strona główna"><img src="../../img/logo.webp" width="600" height="284" alt=""></a>
+  </div>
+  <div class="nav-prawo">
+    <a class="nav-tel" href="tel:+48000000000">Zadzwoń</a>
+    <div class="jezyk"><button class="jezyk-przycisk" type="button" aria-expanded="false" aria-controls="jezyk-lista" aria-label="Język strony: polski">PL</button><ul class="jezyk-lista" id="jezyk-lista" hidden><li><a href="./" aria-current="page">Polski</a></li><li><a href="../../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../en/" lang="en" hreflang="en">English</a></li></ul></div>
+    <a class="btn btn-maly" href="#rezerwacja">Sprawdź dostępność</a>
+  </div>
+</header>
+
+<div class="menu-mobilne" id="menu" aria-hidden="true">
+  <div class="gora"><span class="menu-logo"><img src="../../img/logo.webp" width="600" height="284" alt="Baltiva Apartment Management"></span><button class="menu-przycisk" id="menu-zamknij" type="button">Zamknij</button></div>
+  <nav aria-label="Menu">
+    <a href="../../apartamenty.html">Apartamenty</a>
+    <a href="#miejscowosci">Miejscowości</a>
+    <a href="#park">Basen i&nbsp;sauny</a>
+    <a href="../../wlasciciele.html">Dla właścicieli</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <span class="jezyki"><a href="./" aria-current="page">Polski</a><a href="../../de/" lang="de" hreflang="de">Deutsch</a><a href="../../en/" lang="en" hreflang="en">English</a></span>
+</div>
+
+<main id="tresc">
+<div class="hero">
+  <img class="hero-foto" src="../img/brelok-2400.webp" srcset="../img/brelok-1536.webp 1536w, ../img/brelok-2400.webp 2400w" sizes="100vw" width="2400" height="1600" fetchpriority="high" alt="Klucze z brelokiem Baltiva na marmurowym blacie, w tle plaża i morze">
+  <div class="hero-srodek">
+    <h1>Apartamenty nad&nbsp;Bałtykiem i&nbsp;w&nbsp;Karkonoszach</h1>
+    <form class="rezerwacja" id="rezerwacja" data-rezerwacja novalidate aria-label="Sprawdź wolne terminy">
+      <div class="pole"><label for="r-miejsce">Dokąd</label>
+        <select id="r-miejsce" name="miejsce"><option value="swinoujscie">Świnoujście, nad morzem</option><option value="szklarska">Szklarska Poręba, w&nbsp;górach</option></select></div>
+      <div class="pole termin"><label for="r-termin">Przyjazd i&nbsp;wyjazd</label><input id="r-termin" data-termin type="text" readonly placeholder="Wybierz daty" autocomplete="off" aria-haspopup="dialog"><input type="hidden" name="przyjazd"><input type="hidden" name="wyjazd">
+        <div class="kalendarz" role="dialog" aria-label="Wybierz daty pobytu" hidden>
+          <div class="kalendarz-gora"><button type="button" class="poprzedni" aria-label="Poprzedni miesiąc">‹</button><button type="button" class="nastepny" aria-label="Następny miesiąc">›</button></div>
+          <div class="kalendarz-miesiace"></div>
+          <p class="kalendarz-stan" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="pole"><label for="r-goscie">Goście</label>
+        <select id="r-goscie" name="goscie"><option>1 osoba</option><option selected>2 osoby</option><option>3 osoby</option><option>4 osoby</option><option>5 osób</option><option>6 osób</option><option>7 osób</option><option>8 osób</option></select></div>
+      <button class="btn" type="submit">Szukaj</button>
+      <p class="blad-dat" role="alert"></p>
+    </form>
+    <p class="pogoda" data-pogoda hidden></p>
+  </div>
+</div>
+
+<section class="sekcja apartamenty" id="apartamenty" aria-labelledby="ap-tytul">
+  <div class="wrap">
+    <div class="miasta" role="group" aria-label="Miejscowość">
+      <button type="button" data-miasto="swinoujscie" aria-pressed="true">Świnoujście</button>
+      <h2 id="ap-tytul">Nasze apartamenty</h2>
+      <button type="button" data-miasto="szklarska" aria-pressed="false">Szklarska Poręba</button>
+    </div>
+    <p class="lead srodek">Od studia dla dwojga po apartament dla ośmiu osób. Wybierz daty, żeby sprawdzić dostępność i&nbsp;cenę za cały pobyt.</p>
+    <div class="miasto" data-miasto="swinoujscie">
+      <div class="karty">
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament.html" tabindex="-1"><img src="../../img/rubus-316.webp" width="900" height="599" loading="lazy" alt="Jasne studio Rubus 316 z łóżkiem, sofą i balkonem"></a>
+          <h3><a href="../../apartament.html">Rubus 316</a></h3>
+          <p class="miejsce">Apart Park, Uzdrowiskowa 48, Świnoujście</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="swinoujscie" data-pokoj="24286" data-nazwa="Rubus 316">Sprawdź dostępność</button>
+        </article>
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament-rubus-301.html" tabindex="-1"><img src="../../img/rubus-301.webp" width="900" height="599" loading="lazy" alt="Studio Rubus 301 z wyjściem na balkon"></a>
+          <h3><a href="../../apartament-rubus-301.html">Rubus 301</a></h3>
+          <p class="miejsce">Apart Park, Świnoujście</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="swinoujscie" data-pokoj="24283" data-nazwa="Rubus 301">Sprawdź dostępność</button>
+        </article>
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament-rubus-315.html" tabindex="-1"><img src="../../img/rubus-315.webp" width="900" height="599" loading="lazy" alt="Stolik przy oknie i łóżko w studiu Rubus 315"></a>
+          <h3><a href="../../apartament-rubus-315.html">Rubus 315</a></h3>
+          <p class="miejsce">Apart Park, Świnoujście</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="swinoujscie" data-pokoj="24288" data-nazwa="Rubus 315">Sprawdź dostępność</button>
+        </article>
+      </div>
+      <div class="pod-kartami"><a class="btn" href="#rezerwacja">Sprawdź dostępność</a><a class="link" href="../../apartamenty-swinoujscie.html">Wszystkie apartamenty: Świnoujście (22)</a></div>
+    </div>
+    <div class="miasto" data-miasto="szklarska" hidden>
+      <div class="karty">
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament-podgorze-11.html" tabindex="-1"><img src="../../img/podgorze-11.webp" width="900" height="599" loading="lazy" alt="Widok z tarasu apartamentu Podgórze 11 na Szklarską Porębę i góry"></a>
+          <h3><a href="../../apartament-podgorze-11.html">Podgórze 11</a></h3>
+          <p class="miejsce">Osiedle Podgórze 11, Szklarska Poręba</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="szklarska" data-pokoj="24292" data-nazwa="Podgórze 11">Sprawdź dostępność</button>
+        </article>
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament-gorski-zakatek.html" tabindex="-1"><img src="../../img/gorski-zakatek.webp" width="900" height="599" loading="lazy" alt="Salon z jadalnią w apartamencie Górski Zakątek"></a>
+          <h3><a href="../../apartament-gorski-zakatek.html">Górski Zakątek</a></h3>
+          <p class="miejsce">Wojska Polskiego 2, Szklarska Poręba</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="szklarska" data-pokoj="24294" data-nazwa="Górski Zakątek">Sprawdź dostępność</button>
+        </article>
+        <article class="karta pokaz">
+          <a class="karta-zdjecie" href="../../apartament-dworcowa.html" tabindex="-1"><img src="../../img/dworcowa.webp" width="900" height="599" loading="lazy" alt="Taras apartamentu Dworcowa ze stolikiem"></a>
+          <h3><a href="../../apartament-dworcowa.html">Dworcowa</a></h3>
+          <p class="miejsce">Dworcowa 1C, Szklarska Poręba</p>
+          <button class="rezerwuj" type="button" data-rezerwuj="szklarska" data-pokoj="24280" data-nazwa="Dworcowa">Sprawdź dostępność</button>
+        </article>
+      </div>
+      <div class="pod-kartami"><a class="btn" href="#rezerwacja">Sprawdź dostępność</a><a class="link" href="../../apartamenty-szklarska-poreba.html">Wszystkie apartamenty: Szklarska Poręba (16)</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja blisko" aria-labelledby="dz-tytul">
+  <div class="wrap dwie">
+    <div class="tekst-srodek">
+      <h2 id="dz-tytul">Co masz blisko?</h2>
+      <p>Nad morzem liczymy od Apart Parku, w&nbsp;górach od adresów apartamentów.</p>
+      <div class="odleglosci">
+        <div>
+          <h3>Nad morzem</h3>
+          <ul>
+            <li><b>300&nbsp;m</b> plaża, ścieżką przez wydmę</li>
+            <li><b>600&nbsp;m</b> Park Zdrojowy</li>
+            <li><b>1,4&nbsp;km</b> Stawa Młyny, biały wiatrak na falochronie</li>
+            <li><b>6&nbsp;km</b> molo w&nbsp;Ahlbecku, rowerem promenadą</li>
+          </ul>
+        </div>
+        <div>
+          <h3>W górach</h3>
+          <ul>
+            <li><b>150&nbsp;m</b> dworzec od ul. Dworcowej 1C</li>
+            <li><b>200&nbsp;m</b> Kolejka Izerska od ul. Dworcowej 1C</li>
+            <li><b>800&nbsp;m</b> Kolejka Izerska od ul. Wojska Polskiego 2</li>
+            <li><b>szlak</b> Wodospad Kamieńczyka</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <figure class="foto"><img src="../../img/m-swinoujscie.webp" width="720" height="720" loading="lazy" alt="Stawa Młyny, biały wiatrak na falochronie w Świnoujściu"></figure>
+  </div>
+</section>
+
+<section class="wyrozniony" aria-labelledby="wy-tytul" data-tor>
+  <div class="tor" data-tor-pas>
+    <img src="../../img/ap/podgorze-11-1.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 1">
+    <img src="../../img/ap/podgorze-11-2.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 2">
+    <img src="../../img/ap/podgorze-11-3.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 3">
+    <img src="../../img/ap/podgorze-11-4.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 4">
+    <img src="../../img/ap/podgorze-11-5.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 5">
+  </div>
+  <div class="wrap wyrozniony-dol">
+    <h2 id="wy-tytul"><a href="../../apartament-podgorze-11.html">Podgórze 11, Szklarska Poręba</a></h2>
+    <div class="tor-strzalki"><button type="button" data-tor-wstecz aria-label="Poprzednie zdjęcie">‹</button><button type="button" data-tor-dalej aria-label="Następne zdjęcie">›</button></div>
+  </div>
+</section>
+
+<section class="pas pas-piasek" aria-labelledby="kp-tytul">
+  <div class="wrap dwie">
+    <figure class="foto"><img src="../../img/ap/podgorze-11-6.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11 w Szklarskiej Porębie"></figure>
+    <div class="tekst-srodek">
+      <h2 id="kp-tytul">Kiedy chcesz przyjechać?</h2>
+      <p>Wybierz daty i&nbsp;sprawdź wolne apartamenty. Wolisz zapytać? Napisz do nas na WhatsAppie.</p>
+      <div class="przyciski"><a class="btn" href="#rezerwacja">Sprawdź dostępność</a><a class="btn btn-kontur" href="https://wa.me/48000000000" target="_blank" rel="noopener">Napisz na WhatsAppie</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja park" id="park" aria-labelledby="park-tytul">
+  <div class="wrap waska tekst-srodek">
+    <h2 id="park-tytul">Basen i&nbsp;sauny w&nbsp;Apart Parku</h2>
+    <p>W Apart Parku, gdzie są apartamenty Rubus i&nbsp;Lividus, jest kryty basen, sauny i&nbsp;bistro. Za basen i&nbsp;sauny płacisz osobno.</p>
+    <a class="btn" href="../../apartamenty-swinoujscie.html">Apartamenty w&nbsp;Apart Parku</a>
+  </div>
+  <div class="schodki">
+    <img src="../../img/basen.webp" width="1280" height="853" loading="lazy" alt="Kryty basen w kompleksie Apart Park w Świnoujściu">
+    <img src="../../img/sauna.webp" width="900" height="600" loading="lazy" alt="Sauna w kompleksie Apart Park">
+    <img src="../../img/bistro.webp" width="900" height="675" loading="lazy" alt="Bistro w Apart Parku">
+    <img src="../../img/ap/rubus-302-11.webp" width="1200" height="900" loading="lazy" alt="Wejście do Apart Parku z bistro">
+  </div>
+</section>
+
+<section class="sekcja gdzie" id="miejscowosci" aria-labelledby="mi-tytul">
+  <div class="wrap">
+    <h2 id="mi-tytul" class="srodek">Gdzie mamy apartamenty?</h2>
+    <p class="lead srodek">W Świnoujściu, w&nbsp;Apart Parku przy ul. Uzdrowiskowej, i&nbsp;w&nbsp;Szklarskiej Porębie. Promenadą ze Świnoujścia dojedziesz rowerem do kurortów na Uznamie.</p>
+    <div class="miejsca">
+      <a class="miejsce-k" href="../../apartamenty-swinoujscie.html"><img src="../../img/ap/rubus-302-10.webp" width="1200" height="900" loading="lazy" alt="Apart Park w Świnoujściu, widok na morze"><h3>Świnoujście</h3><p>18 apartamentów w&nbsp;Apart Parku</p></a>
+      <a class="miejsce-k" href="../../apartamenty-szklarska-poreba.html"><img src="../../img/m-szklarska.webp" width="720" height="720" loading="lazy" alt="Szczyt w Karkonoszach nad chmurami"><h3>Szklarska Poręba</h3><p>16 apartamentów</p></a>
+      <div class="miejsce-k"><img src="../../img/m-ahlbeck.webp" width="720" height="720" loading="lazy" alt="Molo w Ahlbecku"><h3>Ahlbeck</h3><p>6&nbsp;km rowerem, molo z&nbsp;restauracją nad wodą</p></div>
+      <div class="miejsce-k"><img src="../../img/m-heringsdorf.webp" width="720" height="720" loading="lazy" alt="Molo w Heringsdorfie i plaża"><h3>Heringsdorf</h3><p>9&nbsp;km rowerem, najdłuższe molo w&nbsp;Niemczech</p></div>
+      <div class="miejsce-k"><img src="../../img/m-bansin.webp" width="720" height="720" loading="lazy" alt="Drewniane zejście przez wydmę na plażę"><h3>Bansin</h3><p>12&nbsp;km rowerem, molo, las bukowy i&nbsp;plaża</p></div>
+      <div class="miejsce-k"><img src="../../img/mapa-uznam.webp" width="1106" height="791" loading="lazy" alt="Mapa wybrzeża Uznamu od Bansin po Świnoujście"><h3>Uznam</h3><p>Promenada ze Świnoujścia do Bansin</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja pytania" aria-labelledby="py-tytul">
+  <div class="wrap waska">
+    <h2 id="py-tytul" class="srodek">Pytania przed przyjazdem</h2>
+    <div class="info">
+      <details open><summary>Jak zarezerwować?</summary><p>Wybierz miejsce i&nbsp;daty w&nbsp;wyszukiwarce na górze strony albo kliknij „Sprawdź dostępność” przy apartamencie. Rezerwację kończysz w&nbsp;oknie na tej stronie. Wolisz zapytać? Napisz do nas na WhatsAppie.</p></details>
+      <details><summary>Czy basen jest w&nbsp;cenie pobytu?</summary><p>Basen i&nbsp;sauny są w&nbsp;kompleksie Apart Park i&nbsp;są płatne osobno.</p></details>
+      <details><summary>Gdzie zaparkuję?</summary><p>W Apart Parku w&nbsp;garażu podziemnym, 75 zł za dobę, po wcześniejszej rezerwacji. W&nbsp;Szklarskiej Porębie parking jest bezpłatny.</p></details>
+      <details><summary>Czy mogę przyjechać z&nbsp;psem?</summary><p>W apartamentach w&nbsp;Apart Parku zwierzęta nie są akceptowane. O&nbsp;apartamenty w&nbsp;Szklarskiej Porębie zapytaj nas na WhatsAppie.</p></details>
+      <details><summary>O której jest zameldowanie?</summary><p>W Apart Parku zameldowanie od 16:30 do 20:00, wymeldowanie od 6:00 do 10:00. Godziny w&nbsp;Szklarskiej Porębie są w&nbsp;opisie apartamentu.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="wlasciciele" id="wlasciciele" aria-labelledby="wl-tytul">
+  <div class="wl-pas">
+    <div class="wl-tekst">
+      <h2 id="wl-tytul">Masz apartament nad morzem albo w&nbsp;górach?</h2>
+      <p>Możemy przejąć obsługę rezerwacji i&nbsp;kontakt z&nbsp;gośćmi. Zajmiemy się też sprzątaniem i&nbsp;rozliczeniami. Na początek bezpłatnie oszacujemy, jaki przychód może przynieść wynajem Twojego apartamentu.</p>
+      <form class="wycena-form" data-wycena novalidate>
+        <div class="pole-w"><label for="b-miejsce">Gdzie jest apartament?</label>
+          <select id="b-miejsce" name="miejsce"><option value="">Wybierz miejsce</option><option>Świnoujście</option><option value="Uznam">Uznam (Niemcy)</option><option>Szklarska Poręba</option><option value="Inne">Inne miejsce</option></select></div>
+        <div class="pole-w"><label for="b-tel">Telefon</label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="b-blad"></div>
+        <button class="btn" type="submit">Poproś o&nbsp;bezpłatną wycenę</button>
+        <p class="blad-formularza" id="b-blad" role="alert"></p>
+      </form>
+      <div class="zg-dziekujemy" hidden tabindex="-1"><p class="zg-tytul">Dziękujemy, mamy Twój numer</p><p>Oddzwonimy i&nbsp;umówimy rozmowę o&nbsp;apartamencie.</p></div>
+      <p class="drobne">Numer wykorzystamy tylko do kontaktu w&nbsp;sprawie wyceny. Szczegóły w&nbsp;<a href="../../polityka-prywatnosci.html">polityce prywatności</a>. Wolisz porozmawiać? <a href="tel:+48000000000">Zadzwoń do nas</a>.</p>
+    </div>
+  </div>
+  <figure class="wl-foto"><img src="../img/klucze-drzwi.webp" width="1536" height="1024" loading="lazy" alt="Klucz z brelokiem Baltiva w zamku drzwi apartamentu"></figure>
+</section>
+
+</main>
+
+<footer class="stopka" id="kontakt">
+  <div class="wrap stopka-gora">
+    <div class="stopka-marka"><img src="../../img/logo-pelne.webp" width="900" height="454" loading="lazy" alt="Baltiva Apartment Management. Your property. Our passion."></div>
+    <div><h3>Adresy</h3><address><b>Świnoujście</b>Apart Park, ul. Uzdrowiskowa 48<br>72-600 Świnoujście</address><address><b>Szklarska Poręba</b>Osiedle Podgórze, ul.&nbsp;Dworcowa&nbsp;1C<br>i ul. Wojska Polskiego 2<br>58-580 Szklarska Poręba</address></div>
+    <div><h3>Kontakt</h3><ul><li><a href="https://wa.me/48000000000" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+48000000000">Telefon</a></li><li><a href="mailto:kontakt@baltiva.example">E-mail</a></li></ul></div>
+    <div><h3>Dla właścicieli</h3><ul><li><a href="../../wlasciciele.html">Zarządzanie apartamentem</a></li><li><a href="../../wlasciciele.html#wycena">Bezpłatna wycena przychodu</a></li></ul></div>
+  </div>
+  <div class="wrap"><nav class="stopka-apartamenty" aria-label="Apartamenty"><div><h3><a href="../../apartamenty-swinoujscie.html">Apartamenty w Świnoujściu</a></h3><ul><li><a href="../../apartament.html">Rubus 316</a></li><li><a href="../../apartament-rubus-301.html">Rubus 301</a></li><li><a href="../../apartament-rubus-315.html">Rubus 315</a></li><li><a href="../../apartament-rubus-302.html">Rubus 302</a></li><li><a href="../../apartament-rubus-303.html">Rubus 303</a></li><li><a href="../../apartament-rubus-308.html">Rubus 308</a></li><li><a href="../../apartament-rubus-311.html">Rubus 311</a></li><li><a href="../../apartament-rubus-317.html">Rubus 317</a></li><li><a href="../../apartament-lividus-327.html">Lividus 327</a></li><li><a href="../../apartament-lividus-328.html">Lividus 328</a></li><li><a href="../../apartament-podglad-01.html">Albus 414</a></li><li><a href="../../apartament-podglad-02.html">Albus 312</a></li><li><a href="../../apartament-podglad-03.html">Albus 318</a></li><li><a href="../../apartament-podglad-04.html">Rubus 305</a></li><li><a href="../../apartament-podglad-05.html">Lividus 323</a></li><li><a href="../../apartament-podglad-06.html">Lividus 338</a></li><li><a href="../../apartament-podglad-07.html">Lividus 210</a></li><li><a href="../../apartament-podglad-08.html">Lividus 46</a></li><li><a href="../../apartament-podglad-09.html">Studio Zdrojowa</a></li><li><a href="../../apartament-podglad-10.html">Apartament przy Parku</a></li><li><a href="../../apartament-podglad-11.html">Apartament Młodej Sztuki</a></li><li><a href="../../apartament-podglad-12.html">Apartament Maya</a></li></ul></div><div><h3><a href="../../apartamenty-szklarska-poreba.html">Apartamenty w Szklarskiej Porębie</a></h3><ul><li><a href="../../apartament-podgorze-11.html">Podgórze 11</a></li><li><a href="../../apartament-gorski-zakatek.html">Górski Zakątek</a></li><li><a href="../../apartament-dworcowa.html">Dworcowa</a></li><li><a href="../../apartament-widok.html">Apartament z Widokiem</a></li><li><a href="../../apartament-widok-2.html">Widok 2</a></li><li><a href="../../apartament-antracyt.html">Antracyt</a></li><li><a href="../../apartament-grey.html">Grey</a></li><li><a href="../../apartament-podgorze.html">Podgórze</a></li><li><a href="../../apartament-podglad-13.html">Sunny Slope</a></li><li><a href="../../apartament-podglad-14.html">Jasqłka</a></li><li><a href="../../apartament-podglad-15.html">Green View</a></li><li><a href="../../apartament-podglad-16.html">Nad Strumykiem</a></li><li><a href="../../apartament-podglad-17.html">Stylowy Podgórze</a></li><li><a href="../../apartament-podglad-18.html">Stone Hill II</a></li><li><a href="../../apartament-podglad-19.html">Izery</a></li><li><a href="../../apartament-podglad-20.html">Kras-Resort 301</a></li></ul></div><p class="stopka-wszystkie"><a class="strzalka" href="../../apartamenty.html">Wszystkie apartamenty</a></p></nav></div>
+  <div class="stopka-dol"><div class="wrap"><span>© 2026 Baltiva Apartment Management. Wszelkie prawa zastrzeżone.</span><nav aria-label="Informacje"><a href="../../wlasciciele.html">Dla właścicieli</a><a href="../../regulamin.html">Regulamin</a><a href="../../polityka-prywatnosci.html">Polityka prywatności</a><a href="../../dane-firmy.html">Dane firmy</a></nav></div></div>
+</footer>
+
+<div class="pasek-mobilny"><a class="wa-mobilny" href="https://wa.me/48000000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#rezerwacja">Sprawdź dostępność</a><a class="tel-mobilny" href="tel:+48000000000">Telefon</a></div>
+
+<script src="../../skrypt.js"></script>
+<script src="../wariant.js?v=5f1d5cf7"></script>
+</body>
+</html>
