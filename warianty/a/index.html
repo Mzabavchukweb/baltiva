@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" as="image" href="../img/brelok-2400.webp" fetchpriority="high">
 <link rel="icon" href="../../img/favicon.ico" sizes="any"><link rel="icon" href="../../img/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=809ff88d">
+<link rel="stylesheet" href="styl.css?v=394be52a">
 </head>
 <body>
 <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -64,9 +64,9 @@
 
 <section class="sekcja apartamenty" id="apartamenty" aria-labelledby="ap-tytul">
   <div class="wrap">
+    <h2 id="ap-tytul" class="srodek">Nasze apartamenty</h2>
     <div class="miasta" role="group" aria-label="Miejscowość">
       <button type="button" data-miasto="swinoujscie" aria-pressed="true">Świnoujście</button>
-      <h2 id="ap-tytul">Nasze apartamenty</h2>
       <button type="button" data-miasto="szklarska" aria-pressed="false">Szklarska Poręba</button>
     </div>
     <p class="lead srodek">Od studia dla dwojga po apartament dla ośmiu osób. Wybierz daty, żeby sprawdzić dostępność i&nbsp;cenę za cały pobyt.</p>
@@ -137,34 +137,43 @@
         <button type="button" data-dzien-miejsce="morze" aria-pressed="true">Nad morzem</button>
         <button type="button" data-dzien-miejsce="gory" aria-pressed="false">W górach</button>
       </div>
-      <ul class="odleglosci" data-dzien-plan="morze">
+      <div class="plan" data-dzien-plan="morze">
+      <ul class="odleglosci">
         <li><b>300&nbsp;m</b>Plaża, ścieżką przez wydmę</li>
         <li><b>600&nbsp;m</b>Park Zdrojowy</li>
         <li><b>1,4&nbsp;km</b>Stawa Młyny, biały wiatrak na falochronie</li>
         <li><b>6&nbsp;km</b>Molo w&nbsp;Ahlbecku, rowerem promenadą</li>
       </ul>
-      <ul class="odleglosci" data-dzien-plan="gory" hidden>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Apart+Park+Uzdrowiskowa+48+%C5%9Awinouj%C5%9Bcie" target="_blank" rel="noopener">Apart Park na mapie</a>
+      </div>
+      <div class="plan" data-dzien-plan="gory" hidden>
+      <ul class="odleglosci">
         <li><b>150&nbsp;m</b>Dworzec od ul. Dworcowej 1C</li>
         <li><b>200&nbsp;m</b>Kolejka Izerska od ul. Dworcowej 1C</li>
         <li><b>800&nbsp;m</b>Kolejka Izerska od ul. Wojska Polskiego 2</li>
         <li><b>szlak</b>Wodospad Kamieńczyka</li>
       </ul>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Dworcowa+1C+Szklarska+Por%C4%99ba" target="_blank" rel="noopener">Ul. Dworcowa 1C na mapie</a>
+      </div>
       <p class="przypis">Nad morzem liczymy od Apart Parku, w&nbsp;górach od adresów apartamentów.</p>
     </div>
   </div>
 </section>
 
-<section class="wyrozniony" aria-labelledby="wy-tytul" data-tor>
-  <div class="tor" data-tor-pas>
-    <img src="../../img/ap/podgorze-11-1.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 1">
-    <img src="../../img/ap/podgorze-11-2.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 2">
-    <img src="../../img/ap/podgorze-11-3.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 3">
-    <img src="../../img/ap/podgorze-11-4.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 4">
-    <img src="../../img/ap/podgorze-11-6.webp" width="1280" height="853" loading="lazy" alt="Apartament Podgórze 11, zdjęcie 5">
-  </div>
-  <div class="wrap wyrozniony-dol">
-    <h2 id="wy-tytul"><a href="../../apartament-podgorze-11.html">Podgórze 11, Szklarska Poręba</a></h2>
-    <div class="tor-strzalki"><button type="button" data-tor-wstecz aria-label="Poprzednie zdjęcie">‹</button><button type="button" data-tor-dalej aria-label="Następne zdjęcie">›</button></div>
+<section class="sekcja podgorze" aria-labelledby="wy-tytul">
+  <div class="wrap">
+    <div class="podgorze-zdjecia">
+      <img class="duze" src="../../img/ap/podgorze-11-1.webp" width="1280" height="853" loading="lazy" alt="Salon z jadalnią w apartamencie Podgórze 11">
+      <img src="../../img/ap/podgorze-11-3.webp" width="1280" height="853" loading="lazy" alt="Kuchnia w apartamencie Podgórze 11">
+      <img src="../../img/ap/podgorze-11-4.webp" width="1280" height="853" loading="lazy" alt="Sypialnia w apartamencie Podgórze 11">
+    </div>
+    <div class="podgorze-opis">
+      <div>
+        <h2 id="wy-tytul"><a href="../../apartament-podgorze-11.html">Podgórze 11</a></h2>
+        <p>Osiedle Podgórze, Szklarska Poręba · 80&nbsp;m² · do&nbsp;6 osób</p>
+      </div>
+      <div class="podgorze-akcje"><a class="link" href="../../apartament-podgorze-11.html">Zobacz apartament</a><button class="btn" type="button" data-rezerwuj="szklarska" data-pokoj="24292" data-nazwa="Podgórze 11">Sprawdź dostępność</button></div>
+    </div>
   </div>
 </section>
 
@@ -184,10 +193,10 @@
     <a class="btn" href="../../apartamenty-swinoujscie.html">Apartamenty w&nbsp;Apart Parku</a>
   </div>
   <div class="schodki">
-    <figure><img src="../../img/basen.webp" width="1280" height="853" loading="lazy" alt="Kryty basen w kompleksie Apart Park w Świnoujściu"><figcaption>Kryty basen</figcaption></figure>
-    <figure><img src="../../img/sauna.webp" width="900" height="600" loading="lazy" alt="Sauna w kompleksie Apart Park"><figcaption>Sauny</figcaption></figure>
+    <figure><img src="../../img/basen.webp" width="1280" height="853" loading="lazy" alt="Kryty basen w kompleksie Apart Park w Świnoujściu"><figcaption>Basen</figcaption></figure>
+    <figure><img src="../../img/sauna.webp" width="900" height="600" loading="lazy" alt="Sauna w kompleksie Apart Park"><figcaption>Sauna</figcaption></figure>
     <figure><img src="../../img/bistro.webp" width="900" height="675" loading="lazy" alt="Bistro w Apart Parku"><figcaption>Bistro</figcaption></figure>
-    <figure><img src="../../img/ap/rubus-302-11.webp" width="1200" height="900" loading="lazy" alt="Wejście do Apart Parku z bistro"><figcaption>Wejście do Apart Parku</figcaption></figure>
+    <figure><img src="../../img/ap/rubus-302-11.webp" width="1200" height="900" loading="lazy" alt="Wejście do Apart Parku z bistro"><figcaption>Wejście</figcaption></figure>
   </div>
 </section>
 

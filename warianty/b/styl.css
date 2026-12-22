@@ -11,12 +11,12 @@
 :root{
   --krem:#fbf6f0; --biel:#fff; --grafit:#231f20; --tusz:#1d1b1a; --tekst:#3b3735; --szary:#6c6662; --linia:#e7dfd5;
   --rama:clamp(20px,4.4vw,64px);
-  --odstep:clamp(72px,9vw,128px);
+  --odstep:clamp(64px,8vw,112px);
   --serif:"Newsreader",Georgia,serif;
   --sans:"Figtree",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:var(--biel);color:var(--tekst);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 img,video{display:block;width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -40,8 +40,12 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
 .link{display:inline-block;padding:18px 0 4px;border-bottom:1px solid currentColor;font:400 19px/1.2 var(--serif);color:var(--tusz)}
 
 /* nagłówek na filmie: logo, główne działy szeryfem, po prawej drobne linki */
-.nav{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:clamp(20px,3vw,44px);height:84px;padding:env(safe-area-inset-top) var(--rama) 0;color:var(--biel);border-bottom:1px solid rgba(255,255,255,.22)}
-.logo img{width:128px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:clamp(20px,3vw,44px);height:calc(84px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--rama) 0;color:var(--biel);border-bottom:1px solid rgba(255,255,255,.22);transition:background-color .3s ease,color .3s ease,height .3s ease,border-color .3s ease}
+.nav.przewiniete{height:calc(68px + env(safe-area-inset-top));background:var(--krem);color:var(--tusz);border-bottom-color:var(--linia)}
+.logo img{width:128px;transition:width .3s ease}
+.logo-ciemne,.nav.przewiniete .logo-jasne{display:none}
+.nav.przewiniete .logo-ciemne{display:block}
+.nav.przewiniete .logo img{width:112px}
 .nav-glowne{display:flex;gap:clamp(16px,2vw,28px)}
 .nav-glowne a{padding:14px 0;font:400 18px/1 var(--serif)}
 .nav-prawo{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-left:auto;font-size:14px}
@@ -110,18 +114,19 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
 
 /* odkryj apartamenty: rząd wysokich zdjęć przesuwany strzałkami, nazwa i fakty pod zdjęciem */
 .naglowek-rzad{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,3vw,36px)}
-.tor-strzalki{display:flex;gap:10px}
-.tor-strzalki button{width:46px;height:46px;border:0;background:none;font:400 30px/1 var(--sans);color:var(--tusz);cursor:pointer}
-.tor-strzalki button:disabled{opacity:.25;cursor:default}
-.tor{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.naglowek-rzad p{margin-top:6px;font-size:15px;color:var(--szary)}
+.tor-strzalki{display:flex;gap:12px}
+.tor-strzalki button{width:54px;height:54px;border:1px solid var(--tusz);border-radius:50%;background:var(--biel);font:400 26px/1 var(--sans);color:var(--tusz);cursor:pointer}
+.tor-strzalki button:disabled{border-color:var(--linia);color:#bdb5ae;cursor:default}
+.tor{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rama);padding-inline:var(--rama);scrollbar-width:none}
 .tor::-webkit-scrollbar{display:none}
-.karta{flex:0 0 clamp(280px,33.1vw,480px);scroll-snap-align:start}
+.karta{flex:0 0 clamp(280px,30vw,440px);scroll-snap-align:start}
 .karta-zdjecie{display:block;background:var(--krem)}
-.karta-zdjecie img{aspect-ratio:4/5;object-fit:cover}
-.karta h3{padding:16px 16px 0;font-size:clamp(24px,2vw,28px);line-height:1.15}
+.karta-zdjecie img{aspect-ratio:1/1;object-fit:cover}
+.karta h3{padding-top:16px;font-size:clamp(24px,2vw,28px);line-height:1.15}
 .karta h3 a{display:inline-block;padding:8px 0;margin:-8px 0}
-.karta .miejsce{padding:4px 16px 0;font-size:14.5px;color:var(--szary)}
-.karta .rezerwuj{min-height:44px;margin:2px 16px 0;padding:0;border:0;border-bottom:1px solid var(--tusz);background:none;font:400 17px/1 var(--serif);color:var(--tusz);cursor:pointer}
+.karta .miejsce{padding-top:4px;font-size:14.5px;color:var(--szary)}
+.karta .rezerwuj{min-height:44px;margin-top:2px;padding:0;border:0;border-bottom:1px solid var(--tusz);background:none;font:400 17px/1 var(--serif);color:var(--tusz);cursor:pointer}
 .linki-pod{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:clamp(20px,2.6vw,32px)}
 
 /* duży szeryfowy tytuł w dwóch wierszach, drugi przesunięty w prawo */
@@ -130,11 +135,19 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
 .duzy{margin-top:clamp(24px,3vw,36px);font:400 clamp(21px,1.9vw,27px)/1.35 var(--serif);color:var(--tusz)}
 .drobny{margin-top:16px;font-size:14.5px;color:var(--szary)}
 
-/* dwie miejscowości jako duże linki z opisem pod nazwą */
-.dwa-miasta{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px);border-top:1px solid var(--linia)}
-.dwa-miasta a{display:grid;gap:4px;padding:22px 0 4px}
-.miasto-nazwa{justify-self:start;font:400 clamp(28px,2.8vw,38px)/1.1 var(--serif);color:var(--tusz);border-bottom:1px solid currentColor}
-.miasto-opis{font-size:15px;color:var(--szary)}
+/* miejscowości: dwie asymetryczne kompozycje, duże zdjęcie z mniejszym zachodzącym na róg, nazwa i link obok */
+.kompozycje{display:grid;gap:clamp(56px,7vw,104px);margin-top:clamp(40px,5vw,72px)}
+.kompozycja{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(28px,4vw,64px)}
+.kompozycja.odwrocona{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.kompozycja.odwrocona .komp-zdjecia{order:2}
+.komp-zdjecia{position:relative;display:block;padding-bottom:clamp(40px,6vw,88px)}
+.komp-duze{aspect-ratio:3/2;object-fit:cover}
+.komp-male{position:absolute;right:clamp(-28px,-2vw,-12px);bottom:0;width:40%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 0 0 clamp(6px,.8vw,10px) var(--krem)}
+.odwrocona .komp-male{right:auto;left:clamp(-28px,-2vw,-12px)}
+.komp-tekst{display:grid;justify-items:start;gap:6px;padding-bottom:clamp(40px,6vw,88px)}
+.miasto-nazwa{font:400 clamp(34px,3.6vw,52px)/1.05 var(--serif);color:var(--tusz)}
+.miasto-opis{font-size:15.5px;color:var(--szary)}
+.komp-tekst .link{margin-top:6px}
 
 /* basen: zdjęcie na pół szerokości po lewej, tekst z listą po prawej */
 .podzial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px);padding-bottom:var(--odstep)}
@@ -148,12 +161,18 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
 .podzial-tekst .link{margin-top:14px}
 
 /* miejscowości: zdjęcie na całą szerokość, pod nim nazwy dużym szeryfem w jednym rzędzie */
-.miejsca-foto{height:clamp(320px,46vw,620px);object-fit:cover;object-position:50% 74%}
-.miejsca-dol{padding:clamp(32px,4vw,56px) var(--rama) clamp(40px,5vw,64px);background:var(--krem);text-align:center}
-.miejsca-tytul{font-size:clamp(22px,2vw,28px);font-style:italic}
-.miejsca-nazwy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,48px);max-width:1100px;margin:clamp(20px,2.6vw,32px) auto 0;list-style:none}
-.miejsca-nazwy span{display:block;font:400 clamp(30px,3.6vw,52px)/1.05 var(--serif);text-transform:uppercase;color:var(--tusz)}
-.miejsca-nazwy small{display:block;margin-top:8px;font-size:15px;color:var(--szary)}
+/* promenada: panorama wybrzeża, pod nią trasa rowerowa z odległościami od Świnoujścia */
+.panorama{aspect-ratio:3/1;object-fit:cover}
+.promenada-dol{padding:clamp(36px,4.4vw,56px) 0 clamp(48px,6vw,80px)}
+.promenada-tytul{font-size:clamp(28px,2.8vw,40px)}
+.trasa{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(28px,3.4vw,44px);list-style:none}
+.trasa::before{content:"";position:absolute;left:6px;right:12%;top:6px;height:1px;background:var(--tusz)}
+.trasa li{position:relative;display:grid;gap:4px;padding-top:30px}
+.trasa li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border:1px solid var(--tusz);border-radius:50%;background:var(--biel)}
+.trasa .start::before{background:var(--tusz)}
+.trasa .km{font:400 15px/1.2 var(--sans);color:var(--szary)}
+.przystanek{font:400 clamp(26px,2.6vw,36px)/1.1 var(--serif);color:var(--tusz)}
+.trasa small{font-size:15px;color:var(--szary)}
 
 /* co masz blisko */
 .blisko-wstep{max-width:640px}
@@ -165,29 +184,39 @@ h2{font-size:clamp(30px,3.3vw,46px);line-height:1.08}
 .odleglosci b{font:400 22px/1.2 var(--serif);color:var(--tusz)}
 
 /* pytania: pełne wiersze z plusem */
-.pytania{background:var(--krem);border-top:1px solid var(--linia)}
+/* pytania: tytuł po lewej, pytania po prawej */
+.pytania{background:var(--krem)}
+.pytania-uklad{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pytania h2{position:sticky;top:110px}
+.pytania-lista{border-top:1px solid var(--linia)}
 details{border-bottom:1px solid var(--linia)}
-summary{position:relative;padding:18px 56px 18px var(--rama);list-style:none;font-size:16px;color:var(--tusz);cursor:pointer}
+summary{position:relative;padding:26px 52px 26px 0;list-style:none;font:400 clamp(20px,1.7vw,24px)/1.3 var(--serif);color:var(--tusz);cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::before,summary::after{content:"";position:absolute;right:var(--rama);top:50%;width:12px;height:1.5px;background:var(--tusz)}
+summary::before,summary::after{content:"";position:absolute;right:4px;top:50%;width:14px;height:1.5px;background:var(--tusz)}
 summary::after{rotate:90deg;transition:rotate .25s ease}
 details[open] summary::after{rotate:0deg}
-details p{max-width:70ch;padding:0 var(--rama) 20px}
+details p{max-width:62ch;padding:0 0 26px}
 
-/* dla właścicieli: na środku, pole z kreską pod spodem jak zapis do newslettera */
-.wlasciciele h2{font-size:clamp(30px,3.2vw,44px)}
-.wlasciciele .waski>p{max-width:56ch;margin:16px auto 0}
-.wycena-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;max-width:560px;margin:28px auto 0;text-align:left}
+/* dla właścicieli: po lewej tytuł i trzy elementy obsługi, po prawej formularz */
+.wl-uklad{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,7vw,112px);align-items:start}
+.wlasciciele h2{font-size:clamp(32px,3.4vw,48px)}
+.obsluga{margin-top:clamp(28px,3.4vw,44px);list-style:none;border-top:1px solid var(--linia)}
+.obsluga li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--linia)}
+.obsluga h3{font-size:clamp(22px,1.9vw,26px);line-height:1.2}
+.obsluga p{font-size:15.5px}
+.wl-prawo{padding:clamp(28px,3.4vw,44px);background:var(--krem)}
+.wl-wstep{font:400 clamp(20px,1.7vw,23px)/1.35 var(--serif);color:var(--tusz)}
+.wycena-form{display:grid;gap:18px;margin-top:24px}
 .pole-w{position:relative;display:grid;gap:2px}
 .pole-w label{font:500 12.5px/1.2 var(--sans);color:var(--szary)}
 .pole-w select,.pole-w input{width:100%;min-height:46px;padding:0 20px 0 0;border:0;border-bottom:1px solid var(--tusz);border-radius:0;background:none;-webkit-appearance:none;appearance:none;font:400 19px/1.2 var(--serif);color:var(--tusz)}
 .pole-w:has(select)::after{content:"";position:absolute;right:4px;bottom:19px;width:6px;height:6px;border-right:1.5px solid var(--tusz);border-bottom:1.5px solid var(--tusz);rotate:45deg;pointer-events:none}
 .pole-w input[aria-invalid=true]{border-bottom-color:#9a2f1f}
 .wycena-form .btn,.blad-formularza{grid-column:1/-1}
-.wycena-form .btn{justify-self:center;margin-top:8px}
-.blad-formularza{font-size:15px;color:#9a2f1f;text-align:center}
+.wycena-form .btn{justify-self:start;margin-top:8px}
+.blad-formularza{font-size:15px;color:#9a2f1f}
 .blad-formularza:empty{display:none}
-.zg-dziekujemy{margin-top:20px;padding:20px 22px;background:var(--krem)}
+.zg-dziekujemy{margin-top:20px;padding:20px 22px;background:var(--biel)}
 .zg-tytul{font:400 24px/1.2 var(--serif);color:var(--tusz)}
 .drobne{margin-top:16px;font-size:13.5px;color:var(--szary)}
 .drobne a{border-bottom:1px solid currentColor;color:var(--tusz)}
@@ -228,7 +257,11 @@ details p{max-width:70ch;padding:0 var(--rama) 20px}
   .rezerwacja .pole:nth-of-type(2){border-right:0}
   .rezerwacja .btn{grid-column:1/-1}
   .kalendarz{left:-20px}
-  .podzial{grid-template-columns:1fr}
+  .podzial,.pytania-uklad,.wl-uklad{grid-template-columns:1fr}
+  .pytania h2{position:static}
+  .kompozycja,.kompozycja.odwrocona{grid-template-columns:1fr}
+  .kompozycja.odwrocona .komp-zdjecia{order:0}
+  .komp-tekst{padding-bottom:0}
   .podzial-tekst{max-width:none;padding:0 var(--rama)}
   .stopka-kolumny{grid-template-columns:1fr 1fr}
   .stopka-marka{justify-self:start}
@@ -236,7 +269,7 @@ details p{max-width:70ch;padding:0 var(--rama) 20px}
 
 @media (max-width:760px){
   :root{--odstep:64px}
-  .nav{height:72px}
+  .nav{height:calc(68px + env(safe-area-inset-top))}
   .logo img{width:108px}
   .hero{min-height:0;display:block;padding-bottom:28px;background:var(--grafit)}
   .hero-film{position:relative;z-index:0;height:auto;aspect-ratio:4/5}
@@ -253,7 +286,14 @@ details p{max-width:70ch;padding:0 var(--rama) 20px}
   .okno-rezerwacji{width:100vw;height:100dvh;border-radius:0}
   .rez-gora{gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
   .karta{flex-basis:80vw}
-  .odleglosci,.dwa-miasta,.miejsca-nazwy,.wycena-form,.stopka-kolumny,.stopka-apartamenty{grid-template-columns:1fr}
+  .trasa{grid-template-columns:1fr;gap:18px}
+  .trasa::before{left:6px;right:auto;top:6px;bottom:12px;width:1px;height:auto}
+  .trasa li{padding:0 0 0 32px}
+  .panorama{aspect-ratio:2/1}
+  .obsluga li{grid-template-columns:1fr}
+  .komp-male{right:0}
+  .odwrocona .komp-male{left:0}
+  .odleglosci,.stopka-kolumny,.stopka-apartamenty{grid-template-columns:1fr}
   .stopka-apartamenty ul{columns:2 130px}
   .stopka-dol .wrap{padding-bottom:calc(18px + 72px + env(safe-area-inset-bottom))}
   .pasek-mobilny{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--krem);box-shadow:0 -1px 0 var(--linia);translate:0 110%;transition:translate .3s ease}

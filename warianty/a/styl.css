@@ -11,7 +11,7 @@
   --tytul:"Jost",system-ui,sans-serif;
   --tekst-font:"Source Serif 4",Georgia,serif;
   --rama:clamp(20px,4.4vw,64px);
-  --odstep:clamp(72px,9vw,128px);
+  --odstep:clamp(64px,7vw,104px);
   --nag:72px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,9 +66,9 @@ h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
 .jezyki [aria-current]{color:var(--tusz)}
 
 /* pierwszy ekran: zdjęcie z brelokiem na całą szerokość, na środku tytuł i biała wyszukiwarka z przyciskiem */
-.hero{position:relative;isolation:isolate;display:grid;place-items:start center;height:clamp(520px,calc(100svh - var(--nag)),860px);overflow:hidden}
+.hero{position:relative;isolation:isolate;display:grid;place-items:start center;height:clamp(480px,calc(84svh - var(--nag)),720px);overflow:hidden}
 .hero-foto{position:absolute;inset:0;z-index:-1;height:100%;object-fit:cover;object-position:50% 80%}
-.hero-srodek{display:grid;justify-items:center;width:min(100% - 2*var(--rama),980px);padding-top:clamp(40px,9vh,96px);text-align:center}
+.hero-srodek{display:grid;justify-items:center;width:min(100% - 2*var(--rama),980px);padding-top:clamp(36px,7vh,80px);text-align:center}
 .hero h1{font-size:clamp(28px,3.4vw,46px);line-height:1.15;color:var(--tusz)}
 .rezerwacja{position:relative;display:grid;grid-template-columns:1.3fr 1.5fr .9fr auto;width:100%;margin-top:26px;background:var(--biel);text-align:left;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
 .rezerwacja .pole{position:relative;display:grid;gap:2px;padding:10px 18px 6px;border-right:1px solid var(--linia)}
@@ -111,20 +111,18 @@ h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
 .okno-rezerwacji iframe{width:100%;height:100%;border:0}
 
 /* nasze apartamenty: miejscowości po obu stronach tytułu, trzy pionowe zdjęcia z nazwą pod spodem, przycisk na środku */
-.miasta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,4vw,64px)}
+.miasta{display:flex;justify-content:center;gap:clamp(24px,4vw,48px);margin-top:14px}
 .miasta button{min-height:44px;padding:8px 0;border:0;border-bottom:1px solid transparent;background:none;font:500 13.5px/1.2 var(--tytul);letter-spacing:.08em;text-transform:uppercase;color:var(--szary);cursor:pointer}
-.miasta button:first-child{justify-self:end}
-.miasta button:last-child{justify-self:start}
 .miasta [aria-pressed=true]{border-bottom-color:var(--tusz);color:var(--tusz)}
-.karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,48px)}
+.karty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);margin-top:clamp(28px,3.4vw,44px)}
 .karta{text-align:center}
 .karta-zdjecie{display:block;background:var(--piasek)}
 .karta-zdjecie img{aspect-ratio:4/5;object-fit:cover}
-.karta h3{margin-top:18px;font-size:15px;line-height:1.3;letter-spacing:.08em}
+.karta h3{margin-top:20px;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:.1em}
 .karta h3 a{display:inline-block;padding:12px 0;margin:-12px 0}
-.karta .miejsce{margin-top:4px;font-size:15px;color:var(--szary)}
-.karta .fakty{margin-top:2px;font:500 12.5px/1.4 var(--tytul);letter-spacing:.06em;color:var(--tusz)}
-.karta .rezerwuj{min-height:44px;margin-top:4px;padding:0 4px;border:0;border-bottom:1px solid var(--akcent);background:none;font:500 12.5px/1 var(--tytul);letter-spacing:.08em;text-transform:uppercase;color:var(--akcent-ciemny);cursor:pointer}
+.karta .miejsce{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--szary)}
+.karta .fakty{margin-top:4px;font:500 12.5px/1.4 var(--tytul);letter-spacing:.06em;color:var(--tusz)}
+.karta .rezerwuj{min-height:44px;margin-top:8px;padding:0 4px;border:0;border-bottom:1px solid var(--akcent);background:none;font:500 12.5px/1 var(--tytul);letter-spacing:.08em;text-transform:uppercase;color:var(--akcent-ciemny);cursor:pointer}
 .pod-kartami{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;margin-top:clamp(28px,3.4vw,44px)}
 
 /* co masz blisko: tekst na środku lewej połowy, zdjęcie po prawej */
@@ -132,29 +130,31 @@ h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
 .tekst-srodek p{max-width:46ch}
 
 /* co masz blisko: zdjęcie miejsca po lewej zmienia się razem z zakładką, odległości dużymi liczbami w siatce 2 × 2 */
-.blisko-uklad{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(32px,6vw,96px)}
-.blisko-foto img{aspect-ratio:1/1;object-fit:cover}
+.blisko-uklad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:clamp(32px,6vw,88px)}
+.blisko-foto{min-height:440px}
+.blisko-foto img{height:100%;object-fit:cover}
+.blisko-tekst{align-self:center;padding:8px 0}
+.plan[hidden]{display:none}
+.plan .link{margin-top:clamp(20px,2.4vw,28px)}
 .blisko-foto img[hidden]{display:none}
 .zakladki{display:flex;gap:clamp(20px,3vw,40px);margin-top:18px;border-bottom:1px solid var(--linia)}
 .zakladki button{min-height:44px;margin-bottom:-1px;padding:8px 0;border:0;border-bottom:1px solid transparent;background:none;font:500 13.5px/1.2 var(--tytul);letter-spacing:.08em;text-transform:uppercase;color:var(--szary);cursor:pointer}
 .zakladki [aria-pressed=true]{border-bottom-color:var(--tusz);color:var(--tusz)}
 .odleglosci{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px) clamp(20px,3vw,40px);margin-top:clamp(24px,3vw,36px);list-style:none}
-.odleglosci[hidden]{display:none}
 .odleglosci li{font-size:15.5px;line-height:1.45}
 .odleglosci b{display:block;margin-bottom:4px;font:300 clamp(34px,3.4vw,46px)/1 var(--tytul);color:var(--akcent-ciemny)}
 .przypis{margin-top:clamp(24px,3vw,36px);font-size:14px;color:var(--szary)}
 
-/* wyróżniony apartament: pas zdjęć na całą szerokość przesuwany strzałkami, nazwa pod spodem */
-.wyrozniony{padding-bottom:var(--odstep)}
-.tor{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.tor::-webkit-scrollbar{display:none}
-.tor img{flex:0 0 min(86vw,1100px);height:clamp(300px,52vw,620px);object-fit:cover;scroll-snap-align:center}
-.wyrozniony-dol{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;border-bottom:1px solid var(--linia)}
-.wyrozniony h2{font-size:clamp(17px,1.6vw,21px)}
-.wyrozniony h2 a{display:inline-block;padding:12px 0}
-.tor-strzalki{display:flex;gap:8px}
-.tor-strzalki button{width:44px;height:44px;border:1px solid var(--linia);border-radius:50%;background:none;font:400 20px/1 var(--tytul);cursor:pointer}
-.tor-strzalki button:disabled{opacity:.35;cursor:default}
+/* wyróżniony apartament: jedno szerokie zdjęcie i dwa mniejsze obok, pod spodem nazwa, fakty i rezerwacja */
+.podgorze{padding-top:0}
+.podgorze-zdjecia{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,1vw,14px);aspect-ratio:2.1/1}
+.podgorze-zdjecia img{height:100%;object-fit:cover}
+.podgorze-zdjecia .duze{grid-row:1/3}
+.podgorze-opis{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-top:22px}
+.podgorze-opis h2{font-size:clamp(20px,1.9vw,26px)}
+.podgorze-opis h2 a{display:inline-block;padding:11px 0}
+.podgorze-opis p{font-size:15px;color:var(--szary)}
+.podgorze-akcje{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 
 /* pasy w kolorach: piasek i jasna zieleń morza */
 /* pas rezerwacji: zdjęcie od lewej krawędzi ekranu na pół szerokości, tekst na piasku obok */
@@ -251,6 +251,8 @@ details p{padding:0 0 22px}
   .rezerwacja .btn{min-height:56px}
   .blisko-uklad,.wlasciciele,.rezerwuj-pas{grid-template-columns:1fr}
   .rezerwuj-foto img{min-height:0;aspect-ratio:3/2}
+  .blisko-foto{min-height:0}
+  .blisko-foto img{height:auto;aspect-ratio:3/2}
   .rezerwuj-tekst{max-width:none;padding:clamp(40px,6vw,64px) var(--rama)}
   .nav-link{display:none}
   .wl-tekst{margin:0 auto}
@@ -276,9 +278,6 @@ details p{padding:0 0 22px}
   .dni{grid-template-columns:repeat(7,minmax(40px,1fr))}
   .okno-rezerwacji{width:100vw;height:100dvh}
   .rez-gora{gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-  .miasta{grid-template-columns:1fr 1fr;row-gap:8px}
-  .miasta h2{grid-column:1/-1;grid-row:1;text-align:center}
-  .miasta button:first-child,.miasta button:last-child{justify-self:center}
   .karty{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--rama));padding-inline:var(--rama);scroll-padding-inline:var(--rama);scrollbar-width:none}
   .karty::-webkit-scrollbar{display:none}
   .karta{scroll-snap-align:start}
@@ -287,7 +286,10 @@ details p{padding:0 0 22px}
   .przyciski .btn{flex:1 1 100%}
   .schodki{grid-template-columns:1fr 1fr}
   .schodki img{aspect-ratio:3/4}
-  .tor img{flex-basis:88vw;height:62vw}
+  .podgorze-zdjecia{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
+  .podgorze-zdjecia .duze{grid-row:auto;grid-column:1/-1}
+  .podgorze-zdjecia img{aspect-ratio:3/2}
+  .blisko-foto{min-height:0}
   .stopka-apartamenty ul{columns:2 130px}
   .stopka-dol .wrap{padding-bottom:calc(18px + 72px + env(safe-area-inset-bottom))}
   .pasek-mobilny{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--biel);box-shadow:0 -1px 0 var(--linia);translate:0 110%;transition:translate .3s ease}
