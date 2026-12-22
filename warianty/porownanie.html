@@ -1,0 +1,26 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Baltiva: wersje A i B obok siebie</title>
+<style>
+body{margin:0;background:#e9e6e1;font:14px/1.4 system-ui,sans-serif;color:#232323}
+.rzad{display:flex;flex-wrap:wrap;gap:24px;padding:20px 24px;align-items:flex-start}
+figure{margin:0}
+figcaption{margin-bottom:8px;font-weight:600}
+.desk{width:calc((100vw - 72px)/2);height:calc((100vw - 72px)/2*900/1440);overflow:hidden;background:#fff}
+.desk iframe{width:1440px;height:900px;border:0;transform-origin:0 0}
+.tel{padding:10px}
+.tel iframe{width:390px;height:844px;border:0;background:#fff;border-radius:28px;box-shadow:0 0 0 10px #232323}
+.tel .maly{width:375px;height:667px}
+</style></head><body>
+<div class="rzad">
+<figure><figcaption>A · komputer 1440</figcaption><div class="desk"><iframe src="a/" title="Wersja A, komputer"></iframe></div></figure>
+<figure><figcaption>B · komputer 1440</figcaption><div class="desk"><iframe src="b/" title="Wersja B, komputer"></iframe></div></figure>
+</div>
+<div class="rzad">
+<figure><figcaption>A · telefon 390×844</figcaption><div class="tel"><iframe src="a/" title="Wersja A, telefon"></iframe></div></figure>
+<figure><figcaption>B · telefon 390×844</figcaption><div class="tel"><iframe src="b/" title="Wersja B, telefon"></iframe></div></figure>
+<figure><figcaption>A · telefon 375×667</figcaption><div class="tel"><iframe class="maly" src="a/" title="Wersja A, mały telefon"></iframe></div></figure>
+<figure><figcaption>B · telefon 375×667</figcaption><div class="tel"><iframe class="maly" src="b/" title="Wersja B, mały telefon"></iframe></div></figure>
+</div>
+<script>
+function skala(){document.querySelectorAll('.desk').forEach(function(d){d.querySelector('iframe').style.transform='scale('+(d.clientWidth/1440)+')';});}
+skala();addEventListener('resize',skala);
+</script></body></html>

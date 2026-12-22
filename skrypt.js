@@ -80,7 +80,8 @@ document.documentElement.classList.add('js');
     }
 
     function rysuj() {
-      var ile = window.matchMedia('(max-width: 760px)').matches ? 1 : 2, html = '';
+      /* dwa miesiące tylko tam, gdzie mieszczą się obok siebie (ok. 700 px); na tablecie i telefonie jeden */
+      var ile = document.documentElement.clientWidth >= 1024 ? 2 : 1, html = '';
       for (var m = 0; m < ile; m++) {
         var pierwszy = new Date(widok.getFullYear(), widok.getMonth() + m, 1), rok = pierwszy.getFullYear(), mies = pierwszy.getMonth();
         html += '<div class="miesiac"><p>' + MIESIACE[mies] + ' ' + rok + '</p><div class="dni">';
@@ -94,23 +95,39 @@ document.documentElement.classList.add('js');
       }
       $('.kalendarz-miesiace', okno).innerHTML = html;
       $('.poprzedni', okno).disabled = iso(widok).slice(0, 7) <= dzis.slice(0, 7);
+      dopasuj();
+    }
+    /* kalendarz nie wychodzi poza ekran: przesunięcie w poziomie o tyle, ile wystaje (8 px marginesu) */
+    function dopasuj() {
+      okno.style.translate = '';
+      if (okno.hidden) return;
+      var r = okno.getBoundingClientRect(), szer = document.documentElement.clientWidth, dx = 0;
+      if (r.right > szer - 8) dx = szer - 8 - r.right;
+      if (r.left + dx < 8) dx = 8 - r.left;
+      if (dx) okno.style.translate = Math.round(dx) + 'px 0';
     }
 
     function otworz() {
       if (od.value) { widok = new Date(od.value); widok.setDate(1); }
       okno.hidden = false; opisz(); rysuj();
+      /* na telefonie kalendarz pod polem wychodzi poza dół ekranu: strona przewija się tak, żeby był cały widoczny */
+      var r = okno.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 12, r.top - 12), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     function zamknij() { okno.hidden = true; }
 
     /* daty i goście zapamiętane na czas wizyty: wybór z głównej czeka w formularzu apartamentu */
     var goscie = $('[name=goscie]', form), PAMIEC = 'baltiva-pobyt';
-    function zapamietaj() { try { sessionStorage.setItem(PAMIEC, JSON.stringify({ od: od.value, doo: doo.value, goscie: goscie.value })); } catch (e) {} }
+    var miejsce = $('select[name=miejsce]', form);
+    function zapamietaj() { try { sessionStorage.setItem(PAMIEC, JSON.stringify({ od: od.value, doo: doo.value, goscie: goscie.value, miejsce: miejsce ? miejsce.value : (JSON.parse(sessionStorage.getItem(PAMIEC) || '{}') || {}).miejsce })); } catch (e) {} }
     try {
       var z = JSON.parse(sessionStorage.getItem(PAMIEC) || 'null');
       if (z && z.od >= dzis && z.doo > z.od) { od.value = z.od; doo.value = z.doo; opisz(); }
       if (z && [].some.call(goscie.options, function (o) { return o.value === z.goscie; })) goscie.value = z.goscie;
+      if (z && miejsce && [].some.call(miejsce.options, function (o) { return o.value === z.miejsce; })) miejsce.value = z.miejsce;
     } catch (e) {}
     goscie.addEventListener('change', zapamietaj);
+    if (miejsce) miejsce.addEventListener('change', zapamietaj);
 
     pole.addEventListener('click', function () { if (okno.hidden) otworz(); else zamknij(); });
     pole.addEventListener('keydown', function (e) { if (e.key === 'Escape') zamknij(); else if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); otworz(); var b = $('.dni button:not([disabled])', okno); if (b) b.focus(); } });
@@ -175,7 +192,7 @@ document.documentElement.classList.add('js');
   }
 
   /* wycena dla właścicieli: wymagany tylko telefon; z atrybutem action wysyłka do formularz.php (odpowiedź JSON {ok}),
-     bez action (podgląd koncepcji) tylko podziękowanie */
+     podziękowanie dopiero po potwierdzeniu serwera; bez action podziękowanie tylko na podglądzie (noindex) */
   $$('form[data-wycena]').forEach(function (form) {
     var tel = $('[name=telefon]', form), blad = $('.blad-formularza', form), przycisk = $('[type=submit]', form), napis = przycisk.textContent;
     tel.addEventListener('input', function () { blad.textContent = ''; tel.removeAttribute('aria-invalid'); });
@@ -188,7 +205,11 @@ document.documentElement.classList.add('js');
         tel.focus();
         return;
       }
-      if (!form.getAttribute('action')) { dziekuj(); return; }
+      if (!form.getAttribute('action')) {
+        /* bez adresu wysyłki zgłoszenie nigdzie nie trafia: podziękowanie tylko na podglądzie (noindex), na stronie publicznej komunikat błędu */
+        if (document.querySelector('meta[name=robots][content*=noindex]')) dziekuj(); else blad.textContent = T.bladWysylki;
+        return;
+      }
       var dane = new FormData(form); dane.append('jezyk', JEZYK);
       przycisk.disabled = true; przycisk.textContent = T.wysylam; blad.textContent = '';
       fetch(form.getAttribute('action'), { method: 'POST', body: dane, headers: { Accept: 'application/json' } })
@@ -214,7 +235,17 @@ document.documentElement.classList.add('js');
       if (!m.hidden && bylo) odslon($$('.karta', m));
     });
   }
-  $$('#apartamenty .miasta [data-miasto]').forEach(function (b) { b.addEventListener('click', function () { wybierzMiasto(b.dataset.miasto); }); });
+  var poleMiasta = $('form[data-rezerwacja] select[name=miejsce]');
+  $$('#apartamenty .miasta [data-miasto]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      wybierzMiasto(b.dataset.miasto);
+      if (poleMiasta && poleMiasta.value !== b.dataset.miasto) { poleMiasta.value = b.dataset.miasto; poleMiasta.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  });
+  if (poleMiasta && $('.miasto[data-miasto]')) {
+    poleMiasta.addEventListener('change', function () { wybierzMiasto(poleMiasta.value); });
+    if ($('.miasto[data-miasto="' + poleMiasta.value + '"]')) wybierzMiasto(poleMiasta.value);
+  }
 
   /* podstrona apartamentów: filtr miejscowości (z adresu ?miasto=szklarska), ta sama miejscowość w wyszukiwarce, adres bez przeładowania */
   var filtry = $$('[data-filtr]');

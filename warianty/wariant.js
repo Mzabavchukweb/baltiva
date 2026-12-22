@@ -7,7 +7,7 @@
     [].forEach.call(document.querySelectorAll('.hero-film'), function (f) { f.removeAttribute('autoplay'); f.pause(); });
   }
 
-  /* hero wersji A: „Nad morzem / W górach” ustawia miejscowość w wyszukiwarce i zmienia zdjęcie apartamentu */
+  /* hero wersji A: „Nad morzem / W górach” ustawia miejscowość w wyszukiwarce (a przez nią apartamenty niżej) i zmienia zdjęcie */
   var wybory = [].slice.call(document.querySelectorAll('[data-hero-miejsce]'));
   var poleMiejsce = document.querySelector('form[data-rezerwacja] [name=miejsce]');
   if (wybory.length && poleMiejsce) {
@@ -23,6 +23,7 @@
       });
     });
     poleMiejsce.addEventListener('change', function () { ustaw(poleMiejsce.value); });
+    ustaw(poleMiejsce.value);   /* miejscowość zapamiętana z poprzedniej strony */
   }
 
   /* przesuwany rząd (karty apartamentów albo zdjęcia): strzałki przewijają o jeden element i gasną na końcu rzędu */
@@ -33,9 +34,16 @@
       var pierwszy = pas.firstElementChild;
       return pierwszy ? pierwszy.getBoundingClientRect().width + (parseFloat(getComputedStyle(pas).columnGap) || 0) : pas.clientWidth;
     };
+    var postep = tor.querySelector('[data-tor-postep] span'), licznik = tor.querySelector('[data-tor-licznik]');
     var stan = function () {
       wstecz.disabled = pas.scrollLeft < 8;
       dalej.disabled = pas.scrollLeft + pas.clientWidth > pas.scrollWidth - 8;
+      /* wskaźnik położenia: pasek pokazuje widoczny fragment rzędu, licznik numer pierwszej widocznej karty */
+      if (postep) { postep.style.width = (pas.clientWidth / pas.scrollWidth * 100) + '%'; postep.style.left = (pas.scrollLeft / pas.scrollWidth * 100) + '%'; }
+      if (licznik) {
+        var ile = pas.children.length, pierwsza = Math.min(ile, Math.round(pas.scrollLeft / krok()) + 1);
+        licznik.textContent = pierwsza + ' / ' + ile;
+      }
     };
     var przesun = function (kierunek) { pas.scrollBy({ left: kierunek * krok(), behavior: spokojnie ? 'auto' : 'smooth' }); };
     wstecz.addEventListener('click', function () { przesun(-1); });
