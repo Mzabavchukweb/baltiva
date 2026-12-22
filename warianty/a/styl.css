@@ -66,11 +66,17 @@ h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
 .jezyki [aria-current]{color:var(--tusz)}
 
 /* pierwszy ekran: zdjęcie z brelokiem na całą szerokość, na środku tytuł i biała wyszukiwarka z przyciskiem */
-.hero{position:relative;isolation:isolate;display:grid;place-items:start center;height:clamp(480px,calc(84svh - var(--nag)),720px);overflow:hidden}
-.hero-foto{position:absolute;inset:0;z-index:-1;height:100%;object-fit:cover;object-position:50% 80%}
-.hero-srodek{display:grid;justify-items:center;width:min(100% - 2*var(--rama),980px);padding-top:clamp(36px,7vh,80px);text-align:center}
-.hero h1{font-size:clamp(28px,3.4vw,46px);line-height:1.15;color:var(--tusz)}
-.rezerwacja{position:relative;display:grid;grid-template-columns:1.3fr 1.5fr .9fr auto;width:100%;margin-top:26px;background:var(--biel);text-align:left;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);height:clamp(620px,calc(100svh - var(--nag) - 110px),690px);background:var(--piasek)}
+.hero-tekst{display:flex;flex-direction:column;justify-content:center;padding:32px clamp(32px,4vw,64px) 150px var(--rama)}
+.hero h1{max-width:12em;font-size:clamp(30px,3vw,44px);line-height:1.14;color:var(--tusz)}
+.hero-opis{max-width:40ch;margin-top:18px;color:var(--tekst)}
+.hero-wybor{margin-top:22px;max-width:360px}
+.hero-zdjecie{position:relative;overflow:hidden}
+.hero-zdjecie img{height:100%;object-fit:cover}
+.hero-zdjecie img[hidden]{display:none}
+.hero .rezerwacja{position:absolute;left:var(--rama);bottom:40px;width:min(100% - 2*var(--rama),1060px);margin:0}
+.hero .kalendarz{top:auto;bottom:calc(100% + 8px)}
+.rezerwacja{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1.5fr .9fr auto;width:100%;margin-top:26px;background:var(--biel);text-align:left;box-shadow:0 20px 50px -30px rgba(0,0,0,.35)}
 .rezerwacja .pole{position:relative;display:grid;gap:2px;padding:10px 18px 6px;border-right:1px solid var(--linia)}
 .rezerwacja label{font:500 12px/1.2 var(--tytul);letter-spacing:.06em;color:var(--szary)}
 .rezerwacja select,.rezerwacja [data-termin]{width:100%;min-height:36px;padding:0 20px 0 0;border:0;border-radius:0;background:none;-webkit-appearance:none;appearance:none;font:400 16px/1.2 var(--tekst-font);color:var(--tusz);cursor:pointer;text-overflow:ellipsis}
@@ -81,7 +87,7 @@ h2{font-size:clamp(24px,2.4vw,32px);line-height:1.25}
 .rezerwacja .btn{min-height:64px;padding:0 30px}
 .blad-dat{grid-column:1/-1;padding:10px 18px;border-top:1px solid var(--linia);font-size:15px;color:#9a2f1f}
 .blad-dat:empty{display:none}
-.pogoda{margin-top:14px;padding:4px 12px;background:rgba(255,255,255,.82);font:400 14px/1.4 var(--tekst-font);color:var(--tekst)}
+.pogoda{margin-top:18px;font:400 14px/1.4 var(--tekst-font);color:var(--szary)}
 .pogoda b{font-weight:600;color:var(--tusz)}
 
 .kalendarz{position:absolute;z-index:40;top:calc(100% + 8px);left:0;padding:16px 22px 14px;background:var(--biel);border:1px solid var(--linia);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
@@ -245,6 +251,13 @@ details p{padding:0 0 22px}
 
 @media (max-width:1000px){
   .nav-tel{display:none}
+  .hero{display:flex;flex-direction:column;height:auto}
+  .hero-tekst{padding:clamp(32px,5vw,48px) var(--rama) 24px}
+  .hero .rezerwacja{position:relative;left:auto;bottom:auto;width:auto;margin:0 var(--rama) 24px}
+  .hero .kalendarz{top:calc(100% + 8px);bottom:auto}
+  .hero-zdjecie img{height:auto;aspect-ratio:3/2}
+  .hero .rezerwacja{order:2}
+  .hero-zdjecie{order:3}
   .rezerwacja{grid-template-columns:1fr 1fr}
   .rezerwacja .pole{border-bottom:1px solid var(--linia)}
   .rezerwacja .pole:nth-of-type(2){border-right:0}
@@ -265,14 +278,14 @@ details p{padding:0 0 22px}
   :root{--nag:64px;--odstep:64px}
   .logo img,.menu-logo img{width:104px}
   .nav .btn-maly{display:none}
-  .hero{height:auto;min-height:0;display:block}
-  .hero-foto{position:relative;z-index:0;height:auto;aspect-ratio:4/3}
-  .hero-srodek{width:auto;padding:22px var(--rama) 28px}
-  .hero h1{font-size:clamp(24px,7vw,30px)}
-  .rezerwacja{grid-template-columns:1fr;margin-top:18px;border:1px solid var(--linia);box-shadow:none}
+  .hero h1{font-size:clamp(26px,7.4vw,32px)}
+  .hero-tekst{padding:24px var(--rama) 18px}
+  .hero-opis{margin-top:12px;font-size:15.5px}
+  .hero-wybor{margin-top:16px;max-width:none}
+  .hero .rezerwacja{margin:0 var(--rama) 20px}
+  .rezerwacja{grid-template-columns:1fr;border:1px solid var(--linia);box-shadow:none}
   .rezerwacja .pole{border-right:0}
   .rezerwacja .pole select,.rezerwacja [data-termin]{min-height:44px}
-  .pogoda{background:none;padding:0}
   .kalendarz{left:-1px;right:-1px;padding:14px 10px 12px}
   .kalendarz-miesiace{justify-content:center}
   .dni{grid-template-columns:repeat(7,minmax(40px,1fr))}

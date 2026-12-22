@@ -6,9 +6,9 @@
 <title>Apartamenty Świnoujście i Szklarska Poręba | Baltiva (wersja A)</title>
 <meta name="description" content="Propozycja wyglądu strony Baltiva, wersja A. Te same treści i apartamenty co w wersji podstawowej.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preload" as="image" href="../img/brelok-2400.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../../img/ap/lividus-327-3.webp" fetchpriority="high">
 <link rel="icon" href="../../img/favicon.ico" sizes="any"><link rel="icon" href="../../img/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
-<link rel="stylesheet" href="styl.css?v=394be52a">
+<link rel="stylesheet" href="styl.css?v=f0f212e3">
 </head>
 <body>
 <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -40,10 +40,20 @@
 
 <main id="tresc">
 <div class="hero">
-  <img class="hero-foto" src="../img/brelok-2400.webp" srcset="../img/brelok-1536.webp 1536w, ../img/brelok-2400.webp 2400w" sizes="100vw" width="2400" height="1600" fetchpriority="high" alt="Klucze z brelokiem Baltiva na marmurowym blacie, w tle plaża i morze">
-  <div class="hero-srodek">
+  <div class="hero-tekst">
     <h1>Apartamenty nad&nbsp;Bałtykiem i&nbsp;w&nbsp;Karkonoszach</h1>
-    <form class="rezerwacja" id="rezerwacja" data-rezerwacja novalidate aria-label="Sprawdź wolne terminy">
+    <p class="hero-opis">Od studia dla dwojga po apartament dla ośmiu osób, w&nbsp;Apart Parku w&nbsp;Świnoujściu i&nbsp;w&nbsp;Szklarskiej Porębie. Rezerwację kończysz na tej stronie.</p>
+    <div class="hero-wybor zakladki" role="group" aria-label="Gdzie chcesz jechać?">
+      <button type="button" data-hero-miejsce="swinoujscie" aria-pressed="true">Nad morzem</button>
+      <button type="button" data-hero-miejsce="szklarska" aria-pressed="false">W górach</button>
+    </div>
+    <p class="pogoda" data-pogoda hidden></p>
+  </div>
+  <figure class="hero-zdjecie">
+    <img data-hero-foto="swinoujscie" src="../../img/ap/lividus-327-3.webp" width="1280" height="853" fetchpriority="high" alt="Sypialnia apartamentu Lividus 327 w Świnoujściu z dużym oknem i balkonem z widokiem na las przy wydmie">
+    <img data-hero-foto="szklarska" src="../../img/ap/widok-4.webp" width="1280" height="853" loading="lazy" alt="Balkon z fotelem i widokiem na góry w apartamencie Widok w Szklarskiej Porębie" hidden>
+  </figure>
+  <form class="rezerwacja" id="rezerwacja" data-rezerwacja novalidate aria-label="Sprawdź wolne terminy">
       <div class="pole"><label for="r-miejsce">Dokąd</label>
         <select id="r-miejsce" name="miejsce"><option value="swinoujscie">Świnoujście, nad morzem</option><option value="szklarska">Szklarska Poręba, w&nbsp;górach</option></select></div>
       <div class="pole termin"><label for="r-termin">Przyjazd i&nbsp;wyjazd</label><input id="r-termin" data-termin type="text" readonly placeholder="Wybierz daty" autocomplete="off" aria-haspopup="dialog"><input type="hidden" name="przyjazd"><input type="hidden" name="wyjazd">
@@ -55,11 +65,9 @@
       </div>
       <div class="pole"><label for="r-goscie">Goście</label>
         <select id="r-goscie" name="goscie"><option>1 osoba</option><option selected>2 osoby</option><option>3 osoby</option><option>4 osoby</option><option>5 osób</option><option>6 osób</option><option>7 osób</option><option>8 osób</option></select></div>
-      <button class="btn" type="submit">Szukaj</button>
+      <button class="btn" type="submit">Sprawdź dostępność</button>
       <p class="blad-dat" role="alert"></p>
     </form>
-    <p class="pogoda" data-pogoda hidden></p>
-  </div>
 </div>
 
 <section class="sekcja apartamenty" id="apartamenty" aria-labelledby="ap-tytul">
@@ -69,7 +77,7 @@
       <button type="button" data-miasto="swinoujscie" aria-pressed="true">Świnoujście</button>
       <button type="button" data-miasto="szklarska" aria-pressed="false">Szklarska Poręba</button>
     </div>
-    <p class="lead srodek">Od studia dla dwojga po apartament dla ośmiu osób. Wybierz daty, żeby sprawdzić dostępność i&nbsp;cenę za cały pobyt.</p>
+    <p class="lead srodek">Wybierz daty, żeby sprawdzić dostępność i&nbsp;cenę za cały pobyt.</p>
     <div class="miasto" data-miasto="swinoujscie">
       <div class="karty">
         <article class="karta pokaz">
@@ -178,7 +186,7 @@
 </section>
 
 <section class="rezerwuj-pas" aria-labelledby="kp-tytul">
-  <figure class="rezerwuj-foto"><img src="../../img/ap/widok-4.webp" width="1280" height="853" loading="lazy" alt="Balkon z wiszącym fotelem i widokiem na góry w apartamencie Widok"></figure>
+  <figure class="rezerwuj-foto"><img src="../img/brelok-1536.webp" srcset="../img/brelok-1536.webp 1536w, ../img/brelok-2400.webp 2400w" sizes="(max-width:1000px) 100vw, 50vw" width="1536" height="1024" loading="lazy" alt="Klucze z brelokiem Baltiva na marmurowym blacie, w tle plaża i morze"></figure>
   <div class="rezerwuj-tekst">
     <h2 id="kp-tytul">Kiedy chcesz przyjechać?</h2>
     <p>Wybierz daty i&nbsp;sprawdź wolne apartamenty. Rezerwację kończysz w&nbsp;oknie na tej stronie. Wolisz zapytać? Napisz do nas na WhatsAppie.</p>
@@ -265,6 +273,6 @@
 <div class="pasek-mobilny"><a class="wa-mobilny" href="https://wa.me/48000000000" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#rezerwacja">Sprawdź dostępność</a><a class="tel-mobilny" href="tel:+48000000000">Telefon</a></div>
 
 <script src="../../skrypt.js"></script>
-<script src="../wariant.js?v=5f1d5cf7"></script>
+<script src="../wariant.js?v=e485a1e7"></script>
 </body>
 </html>

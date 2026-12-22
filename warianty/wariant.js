@@ -7,6 +7,24 @@
     [].forEach.call(document.querySelectorAll('.hero-film'), function (f) { f.removeAttribute('autoplay'); f.pause(); });
   }
 
+  /* hero wersji A: „Nad morzem / W górach” ustawia miejscowość w wyszukiwarce i zmienia zdjęcie apartamentu */
+  var wybory = [].slice.call(document.querySelectorAll('[data-hero-miejsce]'));
+  var poleMiejsce = document.querySelector('form[data-rezerwacja] [name=miejsce]');
+  if (wybory.length && poleMiejsce) {
+    var ustaw = function (miejsce) {
+      wybory.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.heroMiejsce === miejsce)); });
+      [].forEach.call(document.querySelectorAll('[data-hero-foto]'), function (f) { f.hidden = f.dataset.heroFoto !== miejsce; });
+    };
+    wybory.forEach(function (b) {
+      b.addEventListener('click', function () {
+        poleMiejsce.value = b.dataset.heroMiejsce;
+        poleMiejsce.dispatchEvent(new Event('change', { bubbles: true }));
+        ustaw(b.dataset.heroMiejsce);
+      });
+    });
+    poleMiejsce.addEventListener('change', function () { ustaw(poleMiejsce.value); });
+  }
+
   /* przesuwany rząd (karty apartamentów albo zdjęcia): strzałki przewijają o jeden element i gasną na końcu rzędu */
   [].forEach.call(document.querySelectorAll('[data-tor]'), function (tor) {
     var pas = tor.querySelector('[data-tor-pas]'), wstecz = tor.querySelector('[data-tor-wstecz]'), dalej = tor.querySelector('[data-tor-dalej]');
